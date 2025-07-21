@@ -44,6 +44,7 @@ object Main extends JFXApp3 {
         new MenuItem("View Database") {
           onAction = _ => {
             contentArea.children.clear()
+            contentArea.children.add(FoodsDatabase.buildPage())
           }
         },
         new MenuItem("Add Food") {
