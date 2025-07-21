@@ -3,8 +3,12 @@ import scalafx.scene.Scene
 import scalafx.scene.control._
 import scalafx.scene.layout._
 import scalafx.scene.text.Text
+import scalafx.collections.ObservableBuffer
+import requests._
+import ujson._
 
 object Main extends JFXApp3 {
+
 
   override def start(): Unit = {
 
@@ -40,7 +44,6 @@ object Main extends JFXApp3 {
         new MenuItem("View Database") {
           onAction = _ => {
             contentArea.children.clear()
-            contentArea.children.add(new Text("Foods database here"))
           }
         },
         new MenuItem("Add Food") {
