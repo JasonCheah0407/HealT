@@ -7,7 +7,40 @@ import scalafx.scene.text.Text
 object Main extends JFXApp3 {
 
   override def start(): Unit = {
+
     // Dynamic content area
     val contentArea = new StackPane {
-      children = new Text("Welcome to the Nutrition Planner!")
+      children = Seq(new Text("Welcome to the Nutrition Planner!"))
     }
+
+    // Menu Bar
+    val fileMenu = new Menu("File") {
+      items = Seq(
+        new MenuItem("Save Data"),
+        new SeparatorMenuItem(),
+        new MenuItem("Exit") {
+          onAction = _ => sys.exit(0)
+        }
+      )
+    }
+    
+    val menuBar = new MenuBar {
+      menus = Seq(
+        fileMenu,
+      )
+    }
+
+    val rootLayout = new BorderPane {
+      top = menuBar
+      center = contentArea
+    }
+
+    stage = new JFXApp3.PrimaryStage {
+      title = "Personalized Nutrition Planner"
+      scene = new Scene(800, 600) {
+        root = rootLayout
+      }
+    }
+
+  }
+}
