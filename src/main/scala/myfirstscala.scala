@@ -68,13 +68,31 @@ object Main extends JFXApp3 {
         }
       )
     }
-    
+
+    val shoppingListMenu = new Menu("Shopping List") {
+      items = Seq(
+        new MenuItem("View List") {
+          onAction = _ => {
+            contentArea.children.clear()
+            contentArea.children.add(new Text("Shopping list here"))
+          }
+        },
+        new MenuItem("Export") {
+          onAction = _ => {
+            contentArea.children.clear()
+            contentArea.children.add(new Text("Export functionality here"))
+          }
+        }
+      )
+    }
+
     val menuBar = new MenuBar {
       menus = Seq(
         fileMenu,
         profileMenu,
         foodsMenu,
         mealPlanMenu,
+        shoppingListMenu
       )
     }
 
