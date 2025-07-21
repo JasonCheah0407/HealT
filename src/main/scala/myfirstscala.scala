@@ -52,11 +52,29 @@ object Main extends JFXApp3 {
       )
     }
 
+    val mealPlanMenu = new Menu("Meal Plan") {
+      items = Seq(
+        new MenuItem("Weekly Plan") {
+          onAction = _ => {
+            contentArea.children.clear()
+            contentArea.children.add(new Text("Meal plan UI here"))
+          }
+        },
+        new MenuItem("Nutrition Chart") {
+          onAction = _ => {
+            contentArea.children.clear()
+            contentArea.children.add(new Text("Nutrition chart here"))
+          }
+        }
+      )
+    }
+    
     val menuBar = new MenuBar {
       menus = Seq(
         fileMenu,
         profileMenu,
         foodsMenu,
+        mealPlanMenu,
       )
     }
 
