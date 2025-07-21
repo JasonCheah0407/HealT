@@ -23,10 +23,22 @@ object Main extends JFXApp3 {
         }
       )
     }
-    
+
+    val profileMenu = new Menu("Profile") {
+      items = Seq(
+        new MenuItem("Edit Profile") {
+          onAction = _ => {
+            contentArea.children.clear()
+            contentArea.children.add(new Text("Profile form here"))
+          }
+        }
+      )
+    }
+
     val menuBar = new MenuBar {
       menus = Seq(
         fileMenu,
+        profileMenu,
       )
     }
 
