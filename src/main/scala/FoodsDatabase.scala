@@ -12,5 +12,6 @@ case class FoodItem(
   )
 
 object FoodsDatabase {
+  val apiKey = "3FBEo8KlszbrPOuEAg8JwVxFHNhaHDPp3Q6Jwagn"
 
 }
