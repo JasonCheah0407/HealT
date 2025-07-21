@@ -24,6 +24,17 @@ object Main extends JFXApp3 {
       )
     }
 
+    val profileMenu = new Menu("Profile") {
+      items = Seq(
+        new MenuItem("Edit Profile") {
+          onAction = _ => {
+            contentArea.children.clear()
+            contentArea.children.add(new Text("Profile form here"))
+          }
+        }
+      )
+    }
+
     val foodsMenu = new Menu("Foods") {
       items = Seq(
         new MenuItem("View Database") {
@@ -36,17 +47,6 @@ object Main extends JFXApp3 {
           onAction = _ => {
             contentArea.children.clear()
             contentArea.children.add(new Text("Add food form here"))
-          }
-        }
-      )
-    }
-    
-    val profileMenu = new Menu("Profile") {
-      items = Seq(
-        new MenuItem("Edit Profile") {
-          onAction = _ => {
-            contentArea.children.clear()
-            contentArea.children.add(new Text("Profile form here"))
           }
         }
       )
