@@ -6,6 +6,8 @@ import scalafx.scene.text.Text
 import scalafx.collections.ObservableBuffer
 import requests._
 import ujson._
+import javafx.fxml.FXMLLoader
+import javafx.scene.Parent
 
 object Main extends JFXApp3 {
 
