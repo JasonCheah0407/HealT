@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" prefHeight="600.0" prefWidth="800.0">
+
+    <!-- Top menu bar -->
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="File">
+                    <items>
+                        <MenuItem text="Exit" />
+                    </items>
+                </Menu>
+                <Menu text="Help">
+                    <items>
+                        <MenuItem text="About" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <!-- Sidebar menu on the left -->
+    <left>
+        <VBox spacing="10.0" style="-fx-background-color: #e0e0e0;" prefWidth="150.0"
+              alignment="TOP_LEFT" padding="Insets(10.0)">
+            <children>
+                <Button text="Dashboard" maxWidth="Infinity" />
+                <Button text="Foods" maxWidth="Infinity" />
+                <Button text="Planner" maxWidth="Infinity" />
+                <Button text="Settings" maxWidth="Infinity" />
+            </children>
+        </VBox>
+    </left>
+
+    <!-- Main content area -->
+    <center>
+        <AnchorPane>
+            <children>
+                <Text layoutX="140.0" layoutY="200.0" text="Welcome to the Nutrition Planner!"
+                      style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+            </children>
+        </AnchorPane>
+    </center>
+
+</BorderPane>
