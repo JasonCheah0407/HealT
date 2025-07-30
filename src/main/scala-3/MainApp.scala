@@ -1,14 +1,16 @@
-import javafx.fxml.FXMLLoader
 import scalafx.application.JFXApp3
 import scalafx.scene.Scene
+import scalafx.Includes._
+import javafx.fxml.FXMLLoader
+import javafx.scene.Parent
 
-case object MainApp extends JFXApp3 {
+object MainApp extends JFXApp3 {
+
   override def start(): Unit = {
-    val root = FXMLLoader.load(getClass.getResource("/view/HomePage.fxml"))
+    val root: Parent = FXMLLoader.load(getClass.getResource("view/HomePage.fxml"))
     stage = new JFXApp3.PrimaryStage {
-      title = "Smart Kitchen Home"
+      title = "Care4Nutrition"
       scene = new Scene(root)
     }
   }
 }
-
