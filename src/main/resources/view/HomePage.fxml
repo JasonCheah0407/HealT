@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="view.HomePageController"
-            prefHeight="400.0" prefWidth="600.0">
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="view.HomePageController"
+      spacing="20" alignment="CENTER" style="-fx-background-color: #f4f4f4;" padding="40">
 
-</AnchorPane>
+    <Button fx:id="inventoryBtn" text="Ingredient Tracker" prefWidth="200"/>
+    <Button fx:id="nutritionBtn" text="Nutrition Tracker" prefWidth="200"/>
+    <Button fx:id="storeBtn" text="Online Food Store" prefWidth="200"/>
+
+</VBox>
