@@ -10,5 +10,17 @@
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="view.NutritionController"
             prefHeight="400.0" prefWidth="600.0">
+    <ComboBox fx:id="ingredientChoice" onAction="#onIngredientSelected"/>
+    <VBox layoutX="100.0" layoutY="80.0" spacing="10">
+        <Label fx:id="caloriesLabel" text="Calories: "/>
+        <Label fx:id="proteinLabel" text="Protein: "/>
+        <Label fx:id="fatLabel" text="Fat: "/>
+        <Label fx:id="carbsLabel" text="Carbs: "/>
+    </VBox>
+
+
+    <Button text="Home" layoutY="300.0" layoutX="250.0" onAction="#goHome"/>
+
+
 
 </AnchorPane>

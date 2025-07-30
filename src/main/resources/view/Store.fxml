@@ -11,4 +11,15 @@
             fx:controller="view.StoreController"
             prefHeight="400.0" prefWidth="600.0">
 
+    <TableView fx:id="storeTable">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Name"/>
+            <TableColumn fx:id="priceColumn" text="Price"/>
+            <TableColumn fx:id="stockColumn" text="Stock"/>
+            <TableColumn fx:id="descriptionColumn" text="Description"/>
+        </columns>
+    </TableView>
+    <Button text="Home" onAction="#goHome"/>
+
+
 </AnchorPane>

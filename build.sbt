@@ -19,7 +19,9 @@ lazy val root = (project in file("."))
     },
     libraryDependencies ++= Seq("org.scalafx" %% "scalafx" % "21.0.0-R32"),
     libraryDependencies += "com.lihaoyi" %% "requests" % "0.8.0",
-    libraryDependencies += "com.lihaoyi" %% "ujson" % "3.1.0"
+    libraryDependencies += "com.lihaoyi" %% "ujson" % "3.1.0",
+    libraryDependencies +="mysql" % "mysql-connector-java" % "8.0.33"
+
 
 
 )

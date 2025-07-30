@@ -1,14 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
+<BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="view.InventoryController"
-            prefHeight="400.0" prefWidth="600.0">
+            padding="20">
 
-</AnchorPane>
+    <!-- TOP: Title -->
+    <top>
+        <Label text="Ingredient Inventory Tracker" style="-fx-font-size: 24px;" BorderPane.alignment="CENTER"/>
+    </top>
+
+    <!-- CENTER: Table of ingredients -->
+    <center>
+        <TableView fx:id="ingredientTable">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="nameColumn" text="Name" prefWidth="150"/>
+                <TableColumn fx:id="quantityColumn" text="Quantity" prefWidth="100"/>
+                <TableColumn fx:id="unitColumn" text="Unit" prefWidth="100"/>
+                <TableColumn fx:id="expiryColumn" text="Expiry Date" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- BOTTOM: Form to add new ingredients -->
+    <bottom>
+        <VBox spacing="10">
+            <HBox spacing="10">
+                <TextField fx:id="nameField" promptText="Ingredient Name"/>
+                <TextField fx:id="quantityField" promptText="Quantity"/>
+                <TextField fx:id="unitField" promptText="Unit (e.g., g, ml)"/>
+                <TextField fx:id="expiryField" promptText="Expiry Date (YYYY-MM-DD)"/>
+            </HBox>
+            <HBox spacing="10">
+                <Button text="Add Ingredient" onAction="#handleAddIngredient"/>
+                <Button text="Delete Selected" onAction="#handleDeleteIngredient"/>
+                <Button text="Back to Home" onAction="#goHome"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
