@@ -16,7 +16,8 @@ class NutritionController {
   @FXML private var carbsLabel: Label = _
 
   @FXML def initialize(): Unit = {
-    val ingredients = DatabaseManager.getAllIngredients().map(_.name)
+    // Get list of ingredient names as plain Strings
+    val ingredients = DatabaseManager.getAllIngredients().map(_.name.get())
     ingredientChoice.getItems.addAll(ingredients: _*)
   }
 
@@ -24,6 +25,7 @@ class NutritionController {
     val name = ingredientChoice.getValue
     val infoOpt = DatabaseManager.getNutritionByIngredient(name)
 
+    // FIXED: Only use `info` inside the Some(info) block
     infoOpt match {
       case Some(info) =>
         caloriesLabel.setText(s"${info.calories} kcal")
@@ -43,8 +45,4 @@ class NutritionController {
     val root = FXMLLoader.load(getClass.getResource("/view/HomePage.fxml"))
     stage.setScene(new Scene(root))
   }
-  
-  
-  
 }
-

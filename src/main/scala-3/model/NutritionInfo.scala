@@ -1,9 +1,3 @@
 package model
 
-case class NutritionInfo(
-  ingredientId: Int,
-  calories: Double,
-  protein: Double,
-  fat: Double,
-  carbs: Double
-  )
+case class NutritionInfo(calories: Double, protein: Double, fat: Double, carbs: Double)

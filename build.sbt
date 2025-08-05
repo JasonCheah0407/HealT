@@ -21,6 +21,7 @@ lazy val root = (project in file("."))
     libraryDependencies += "com.lihaoyi" %% "requests" % "0.8.0",
     libraryDependencies += "com.lihaoyi" %% "ujson" % "3.1.0",
     libraryDependencies +="mysql" % "mysql-connector-java" % "8.0.33"
+    
 
 
 

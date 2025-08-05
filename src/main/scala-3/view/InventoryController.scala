@@ -1,15 +1,10 @@
 package view
 
 import javafx.collections.{FXCollections, ObservableList}
-import javafx.event.ActionEvent
 import javafx.fxml.FXML
 import javafx.scene.control._
 import javafx.scene.control.cell.PropertyValueFactory
-import javafx.scene.input.MouseEvent
-import javafx.scene.Scene
 import javafx.stage.Stage
-import javafx.fxml.FXMLLoader
-import javafx.scene.Parent
 import model.Ingredient
 import util.DatabaseManager
 
@@ -27,79 +22,89 @@ class InventoryController {
   @FXML private var unitField: TextField = _
   @FXML private var expiryField: TextField = _
 
-  private var ingredientList: ObservableList[Ingredient] = _
+  private val ingredientList: ObservableList[Ingredient] = FXCollections.observableArrayList()
 
-  @FXML
-  def initialize(): Unit = {
-    // Set table column bindings
+  @FXML def initialize(): Unit = {
+    // Set up table columns
     idColumn.setCellValueFactory(new PropertyValueFactory[Ingredient, Int]("id"))
     nameColumn.setCellValueFactory(new PropertyValueFactory[Ingredient, String]("name"))
     quantityColumn.setCellValueFactory(new PropertyValueFactory[Ingredient, Double]("quantity"))
     unitColumn.setCellValueFactory(new PropertyValueFactory[Ingredient, String]("unit"))
     expiryColumn.setCellValueFactory(new PropertyValueFactory[Ingredient, String]("expiryDate"))
 
-    loadIngredients()
-  }
-
-  def loadIngredients(): Unit = {
-    val ingredients = DatabaseManager.getAllIngredients()
-    ingredientList = FXCollections.observableArrayList(ingredients: _*)
     ingredientTable.setItems(ingredientList)
+
+    loadIngredientsFromDB()
   }
 
-  @FXML
-  def handleAddIngredient(event: ActionEvent): Unit = {
+  private def loadIngredientsFromDB(): Unit = {
+    ingredientList.clear()
+    val query = "SELECT * FROM ingredients"
+    val stmt = DatabaseManager.getConnection.createStatement()
+    val rs = stmt.executeQuery(query)
+
+    while (rs.next()) {
+      val ingredient = new Ingredient(
+        rs.getInt("id"),
+        rs.getString("name"),
+        rs.getDouble("quantity"),
+        rs.getString("unit"),
+        rs.getString("expiry_date")
+      )
+      ingredientList.add(ingredient)
+    }
+
+    rs.close()
+    stmt.close()
+  }
+
+  @FXML def handleAddIngredient(): Unit = {
     try {
       val name = nameField.getText
       val quantity = quantityField.getText.toDouble
       val unit = unitField.getText
       val expiry = expiryField.getText
 
-      if (name.nonEmpty && unit.nonEmpty && expiry.nonEmpty) {
-        DatabaseManager.insertIngredient(name, quantity, unit, expiry)
-        loadIngredients()
-        clearFields()
-      } else {
-        showAlert("Please fill in all fields.")
-      }
+      val insertQuery = "INSERT INTO ingredients (name, quantity, unit, expiry_date) VALUES (?, ?, ?, ?)"
+      val pstmt = DatabaseManager.getConnection.prepareStatement(insertQuery)
+      pstmt.setString(1, name)
+      pstmt.setDouble(2, quantity)
+      pstmt.setString(3, unit)
+      pstmt.setString(4, expiry)
+      pstmt.executeUpdate()
+      pstmt.close()
+
+      // Reload table
+      loadIngredientsFromDB()
+
+      // Clear form
+      nameField.clear()
+      quantityField.clear()
+      unitField.clear()
+      expiryField.clear()
     } catch {
-      case _: NumberFormatException =>
-        showAlert("Invalid quantity format.")
-      case ex: Exception =>
-        showAlert("Error adding ingredient: " + ex.getMessage)
+      case e: Exception => e.printStackTrace()
     }
   }
 
-  @FXML
-  def handleDeleteIngredient(event: ActionEvent): Unit = {
+  @FXML def handleDeleteIngredient(): Unit = {
     val selected = ingredientTable.getSelectionModel.getSelectedItem
     if (selected != null) {
-      DatabaseManager.deleteIngredient(selected.id)
-      loadIngredients()
-    } else {
-      showAlert("Please select an ingredient to delete.")
+      val deleteQuery = "DELETE FROM ingredients WHERE id = ?"
+      val pstmt = DatabaseManager.getConnection.prepareStatement(deleteQuery)
+      pstmt.setInt(1, selected.getId)
+      pstmt.executeUpdate()
+      pstmt.close()
+
+      ingredientList.remove(selected)
     }
   }
 
-  @FXML
-  def goHome(event: ActionEvent): Unit = {
+  @FXML def goHome(): Unit = {
     val stage = ingredientTable.getScene.getWindow.asInstanceOf[Stage]
-    val root = FXMLLoader.load(getClass.getResource("/view/HomePage.fxml"))
-    stage.setScene(new Scene(root))
-  }
-
-  private def clearFields(): Unit = {
-    nameField.clear()
-    quantityField.clear()
-    unitField.clear()
-    expiryField.clear()
-  }
-
-  private def showAlert(message: String): Unit = {
-    val alert = new Alert(Alert.AlertType.WARNING)
-    alert.setTitle("Warning")
-    alert.setHeaderText(null)
-    alert.setContentText(message)
-    alert.showAndWait()
+    val loader = new javafx.fxml.FXMLLoader(getClass.getResource("/view/HomePage.fxml"))
+    val root = loader.load[javafx.scene.Parent]()
+    stage.setScene(new javafx.scene.Scene(root))
+    stage.setTitle("Home Page")
   }
 }
