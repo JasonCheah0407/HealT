@@ -41,6 +41,7 @@
             </HBox>
             <HBox spacing="10">
                 <Button onAction="#handleAddIngredient" text="Add Ingredient" />
+                <Button onAction="#handleEditIngredient" text="Edit Selected" />
                 <Button onAction="#handleDeleteIngredient" text="Delete Selected" />
                 <Button onAction="#goHome" text="Back to Home" />
             </HBox>
