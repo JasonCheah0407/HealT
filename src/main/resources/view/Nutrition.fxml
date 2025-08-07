@@ -1,26 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="view.NutritionController"
             prefHeight="400.0" prefWidth="600.0">
-    <ComboBox fx:id="ingredientChoice" onAction="#onIngredientSelected"/>
-    <VBox layoutX="100.0" layoutY="80.0" spacing="10">
-        <Label fx:id="caloriesLabel" text="Calories: "/>
-        <Label fx:id="proteinLabel" text="Protein: "/>
-        <Label fx:id="fatLabel" text="Fat: "/>
-        <Label fx:id="carbsLabel" text="Carbs: "/>
+
+    <!-- Search Box -->
+    <VBox layoutX="50.0" layoutY="30.0" spacing="10">
+        <Label text="Enter food or drink:" />
+        <TextField fx:id="searchField" promptText="e.g., apple, milk, sandwich" />
+        <Button text="Search" onAction="#handleSearch" />
     </VBox>
 
+    <!-- Result Display -->
+    <VBox layoutX="50.0" layoutY="150.0" spacing="10">
+        <Label fx:id="caloriesLabel" text="Calories: " />
+        <Label fx:id="proteinLabel" text="Protein: " />
+        <Label fx:id="fatLabel" text="Fat: " />
+        <Label fx:id="carbsLabel" text="Carbohydrates: " />
+    </VBox>
 
-    <Button text="Home" layoutY="300.0" layoutX="250.0" onAction="#goHome"/>
-
-
+    <!-- Home Button -->
+    <Button layoutX="500.0" layoutY="350.0" text="Home" onAction="#goHome" />
 
 </AnchorPane>
