@@ -8,8 +8,8 @@ object ApiToDb {
 
 
   def main(args: Array[String]): Unit = {
-    val query = "shrimp"
-    val topResults = 10
+    val query = "turkey"
+    val topResults = 20
 
     val conn = DriverManager.getConnection("jdbc:sqlite:OOP.db")
     createTables(conn)

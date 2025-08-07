@@ -24,8 +24,8 @@
                 <TableColumn fx:id="idColumn" prefWidth="50" text="ID" />
                 <TableColumn fx:id="nameColumn" prefWidth="150" text="Name" />
                 <TableColumn fx:id="quantityColumn" prefWidth="100" text="Quantity" />
-                <TableColumn fx:id="unitColumn" prefWidth="100" text="Unit" />
-                <TableColumn fx:id="expiryColumn" prefWidth="150" text="Expiry Date" />
+                <TableColumn fx:id="unitColumn" prefWidth="166.0" text="Unit" />
+                <TableColumn fx:id="expiryColumn" prefWidth="159.0" text="Expiry Date" />
             </columns>
         </TableView>
     </center>

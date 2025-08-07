@@ -44,6 +44,7 @@ class InventoryController {
       }
     }
 
+    ingredientTable.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY)
   }
 
   private def loadIngredientsFromDB(): Unit = {
