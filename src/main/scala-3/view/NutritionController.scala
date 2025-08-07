@@ -1,77 +1,132 @@
 package view
 
-import javafx.scene.control.{Button, Label, TextField}
-import javafx.scene.input.MouseEvent
-import javafx.fxml.FXML
-import javafx.stage.Stage
-import javafx.scene.Parent
+import javafx.application.Platform
+import javafx.fxml.{FXML, FXMLLoader}
+import javafx.scene.control.{Button, Label, ListCell, ListView, SplitPane, TableColumn, TableView, TextField}
+import javafx.scene.control.cell.PropertyValueFactory
+import javafx.collections.{FXCollections, ObservableList}
 import javafx.scene.Scene
-import javafx.fxml.FXMLLoader
-import ujson.Value
-import scala.util.{Try, Success, Failure}
-import requests._
-import util.DatabaseManager  // Ensure you have this class managing your SQLite connection
+import javafx.stage.Stage
+import model.{FoodItemDisplay, NutrientDisplay}
+import util.DatabaseManager
+import javafx.collections.FXCollections
+import javafx.collections.ObservableList
 
-class NutritionController:
+import java.sql.{Connection, DriverManager, ResultSet}
+import scala.collection.mutable.ListBuffer
 
+
+class NutritionController {
   @FXML private var searchField: TextField = _
-  @FXML private var caloriesLabel: Label = _
-  @FXML private var proteinLabel: Label = _
-  @FXML private var fatLabel: Label = _
-  @FXML private var carbsLabel: Label = _
+  @FXML private var foodListView: ListView[FoodItemDisplay] = _
+  @FXML private var descriptionColumn: TableColumn[FoodItemDisplay, String] = _
+  @FXML private var brandColumn: TableColumn[FoodItemDisplay, String] = _
+  @FXML private var categoryColumn: TableColumn[FoodItemDisplay, String] = _
 
-  private val apiKey = "KRNpdKiXq0g87BBs8DtyWa2D4ORDn0a2AVHF20n1"
-  private val apiUrl = "https://api.api-ninjas.com/v1/nutrition?query="
+  @FXML private var nutrientTable: TableView[NutrientDisplay] = _
+  @FXML private var nutrientNameColumn: TableColumn[NutrientDisplay, String] = _
+  @FXML private var nutrientValueColumn: TableColumn[NutrientDisplay, java.lang.Double] = _
+  @FXML private var nutrientUnitColumn: TableColumn[NutrientDisplay, String] = _
+  
+  @FXML private var splitPane: SplitPane = _
+  
+  private val conn = DatabaseManager.getConnection()
 
-  @FXML def handleSearch(): Unit =
-    val query = searchField.getText.trim.toLowerCase
+  @FXML
+  def initialize(): Unit = {
+
+    // Delay setting divider until layout is shown
+    Platform.runLater(() => {
+      splitPane.setDividerPositions(0.32) // Adjust to your desired position
+    })
     
+    nutrientNameColumn.setCellValueFactory(new PropertyValueFactory("name"))
+    nutrientValueColumn.setCellValueFactory(new PropertyValueFactory("value"))
+    nutrientUnitColumn.setCellValueFactory(new PropertyValueFactory("unit"))
 
-    if query.nonEmpty then
-      DatabaseManager.getNutritionByName(query) match
-        case Some(data) =>
-          displayNutrition(data)
+    foodListView.setCellFactory(_ => new ListCell[FoodItemDisplay]() {
+      override def updateItem(item: FoodItemDisplay, empty: Boolean): Unit = {
+        super.updateItem(item, empty)
+        if (empty || item == null) {
+          setText(null)
+        } else {
+          val brand = item.brand.trim
+          if (brand.nonEmpty)
+            setText(s"${item.description} ($brand)")
+          else
+            setText(item.description)
+        }
+      }
+    })
+    
+    foodListView.getSelectionModel.selectedItemProperty().addListener((_, _, selectedItem) => {
+      if (selectedItem != null) showNutrition(selectedItem.id)
+    })
+  }
 
-        case None =>
-          fetchFromApiAndStore(query)
-
-  private def fetchFromApiAndStore(query: String): Unit =
-    Try {
-      requests.get(
-        url = apiUrl + query,
-        headers = Map("X-Api-Key" -> apiKey)
+  @FXML
+  def onSearchClicked(): Unit = {
+    val keyword = searchField.getText.trim.toLowerCase
+    if (keyword.nonEmpty) {
+      val stmt = conn.prepareStatement(
+        "SELECT id, description, brand_name, food_category FROM food_items WHERE LOWER(description) LIKE ?"
       )
-    } match
-      case Success(response) if response.statusCode == 200 =>
-        val json = ujson.read(response.text())
-        if json.arr.nonEmpty then
-          val item = json.arr(0)
-          val name = item("name").str
-          val calories = item("calories").num
-          val protein = item("protein_g").num
-          val fat = item("fat_total_g").num
-          val carbs = item("carbohydrates_total_g").num
+      stmt.setString(1, s"%$keyword%")
+      val rs = stmt.executeQuery()
 
-          DatabaseManager.insertNutrition(name, calories, protein, fat, carbs)
-          displayNutrition((calories, protein, fat, carbs))
-        else
-          caloriesLabel.setText("No results found.")
-      case Failure(e) =>
-        caloriesLabel.setText(s"Error: ${e.getMessage}")
-      case _ =>
-        caloriesLabel.setText("Invalid response from API.")
+      val results = scala.collection.mutable.ListBuffer[FoodItemDisplay]()
 
-  private def displayNutrition(data: (Double, Double, Double, Double)): Unit =
-    val (calories, protein, fat, carbs) = data
-    caloriesLabel.setText(s"Calories: $calories kcal")
-    proteinLabel.setText(s"Protein: $protein g")
-    fatLabel.setText(s"Fat: $fat g")
-    carbsLabel.setText(s"Carbohydrates: $carbs g")
+      while (rs.next()) {
+        val id = rs.getInt("id")
+        val desc = rs.getString("description")
+        val brand = Option(rs.getString("brand_name")).getOrElse("")
+        val category = Option(rs.getString("food_category")).getOrElse("")
+        results += new FoodItemDisplay(id, desc, brand, category)
+      }
 
-  @FXML def goHome(): Unit =
-    val stage = searchField.getScene.getWindow.asInstanceOf[Stage]
+      rs.close()
+      stmt.close()
+
+      val observableResults: ObservableList[FoodItemDisplay] =
+        FXCollections.observableArrayList(results.toSeq: _*)
+
+      foodListView.setItems(observableResults)
+    }
+  }
+
+
+  def showNutrition(foodId: Int): Unit = {
+    val stmt = conn.prepareStatement("SELECT name, value, unit FROM nutrients WHERE food_id = ?")
+    stmt.setInt(1, foodId)
+    val rs = stmt.executeQuery()
+
+    val nutrients = scala.collection.mutable.ListBuffer[NutrientDisplay]()
+
+    while (rs.next()) {
+      val name = rs.getString("name")
+      val value = rs.getDouble("value")
+      val unit = rs.getString("unit")
+      nutrients += new NutrientDisplay(name, value, unit)
+    }
+
+    rs.close()
+    stmt.close()
+
+    val observableNutrients: ObservableList[NutrientDisplay] =
+      FXCollections.observableArrayList(nutrients.toSeq: _*)
+
+    nutrientTable.setItems(observableNutrients)
+  }
+
+
+  @FXML
+  def onHomeClicked(): Unit = {
+    val stage = foodListView.getScene.getWindow.asInstanceOf[Stage]
     val loader = new FXMLLoader(getClass.getResource("/view/HomePage.fxml"))
-    val root = loader.load[Parent]()
+    val root = loader.load[javafx.scene.Parent]()
     stage.setScene(new Scene(root))
     stage.setTitle("Home Page")
+  }
+  
+}
 
