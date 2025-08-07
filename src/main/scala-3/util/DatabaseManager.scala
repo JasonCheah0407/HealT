@@ -1,20 +1,18 @@
 package util
 
 import model.{Ingredient, NutritionInfo, StoreItem}
-import java.sql.{Connection, DriverManager, ResultSet}
+import java.sql.{Connection, DriverManager, PreparedStatement, ResultSet}
 import scala.collection.mutable.ListBuffer
-import java.sql.PreparedStatement
 
 object DatabaseManager {
-  private val url = "jdbc:mysql://localhost:3306/OOP"
-  private val user = "root"
-  private val password = ""
+  private val url = "jdbc:sqlite:inventory.db"
 
   private var connection: Connection = _
 
   def connect(): Unit = {
     if (connection == null || connection.isClosed) {
-      connection = DriverManager.getConnection(url, user, password)
+      connection = DriverManager.getConnection(url)
+      initializeSchema()
     }
   }
 
@@ -23,9 +21,37 @@ object DatabaseManager {
     connection
   }
 
+  private def initializeSchema(): Unit = {
+    val stmt = connection.createStatement()
+
+    // Create ingredients table if not exists
+    stmt.executeUpdate(
+      """CREATE TABLE IF NOT EXISTS ingredients (
+        | id INTEGER PRIMARY KEY AUTOINCREMENT,
+        | name TEXT NOT NULL,
+        | quantity REAL NOT NULL,
+        | unit TEXT NOT NULL,
+        | expiry_date TEXT NOT NULL
+        |)""".stripMargin
+    )
+
+    // Create nutrition table if not exists (if you use it elsewhere)
+    stmt.executeUpdate(
+      """CREATE TABLE IF NOT EXISTS nutrition (
+        | ingredient_name TEXT PRIMARY KEY,
+        | calories REAL,
+        | protein REAL,
+        | fat REAL,
+        | carbs REAL
+        |)""".stripMargin
+    )
+
+    stmt.close()
+  }
+
   def getAllIngredients(): List[Ingredient] = {
     connect()
-    val stmt = getConnection.createStatement()
+    val stmt = connection.createStatement()
     val rs = stmt.executeQuery("SELECT * FROM ingredients")
 
     val ingredients = ListBuffer[Ingredient]()
@@ -47,20 +73,23 @@ object DatabaseManager {
 
   def getNutritionByIngredient(name: String): Option[NutritionInfo] = {
     val query = "SELECT calories, protein, fat, carbs FROM nutrition WHERE ingredient_name = ?"
-    val statement: PreparedStatement = connection.prepareStatement(query)
+    val statement: PreparedStatement = getConnection.prepareStatement(query)
     statement.setString(1, name)
     val resultSet = statement.executeQuery()
 
-    if (resultSet.next()) {
-      Some(NutritionInfo(
-        resultSet.getDouble("calories"),
-        resultSet.getDouble("protein"),
-        resultSet.getDouble("fat"),
-        resultSet.getDouble("carbs")
-      ))
-    } else {
-      None
-    }
+    val result =
+      if (resultSet.next()) {
+        Some(NutritionInfo(
+          resultSet.getDouble("calories"),
+          resultSet.getDouble("protein"),
+          resultSet.getDouble("fat"),
+          resultSet.getDouble("carbs")
+        ))
+      } else None
+
+    resultSet.close()
+    statement.close()
+    result
   }
 
   def getAllStoreItems(): Seq[StoreItem] = {
@@ -72,6 +101,4 @@ object DatabaseManager {
       StoreItem(5, "Eggs", 2.5, 30, "Farm fresh eggs, dozen pack")
     )
   }
-
-
 }
