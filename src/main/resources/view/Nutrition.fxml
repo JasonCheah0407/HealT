@@ -6,24 +6,20 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="328.0" prefWidth="450.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.NutritionController">
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="view.NutritionController">
+    <children>
+        <TextField fx:id="searchField" layoutX="30" layoutY="30" promptText="Enter food name..." />
+        <Button fx:id="searchButton" layoutX="250" layoutY="30" text="Search" onAction="#handleSearch" />
 
-    <!-- Search Box -->
-    <VBox layoutX="50.0" layoutY="30.0" spacing="10">
-        <Label text="Enter food or drink:" />
-        <TextField fx:id="searchField" promptText="e.g., apple, milk, sandwich" />
-        <Button onAction="#handleSearch" text="Search" />
-    </VBox>
-
-    <!-- Result Display -->
-    <VBox layoutX="50.0" layoutY="150.0" spacing="10">
-        <Label fx:id="caloriesLabel" text="Calories: " />
-        <Label fx:id="proteinLabel" text="Protein: " />
-        <Label fx:id="fatLabel" text="Fat: " />
-        <Label fx:id="carbsLabel" text="Carbohydrates: " />
-    </VBox>
-
-    <!-- Home Button -->
-    <Button layoutX="337.0" layoutY="280.0" onAction="#goHome" text="Home" />
-
+        <TableView fx:id="nutritionTable" layoutX="30" layoutY="80" prefWidth="600" prefHeight="300">
+            <columns>
+                <TableColumn fx:id="nameCol" text="Nutrient" prefWidth="200"/>
+                <TableColumn fx:id="valueCol" text="Value" prefWidth="100"/>
+                <TableColumn fx:id="unitCol" text="Unit" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </children>
 </AnchorPane>
+
