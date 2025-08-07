@@ -23,7 +23,8 @@ lazy val root = (project in file("."))
         "com.lihaoyi" %% "requests" % "0.8.0",        // For HTTP API calls
         "com.lihaoyi" %% "ujson" % "3.1.0",           // For JSON parsing
         "mysql" % "mysql-connector-java" % "8.0.33",  // MySQL connector
-        "com.typesafe.play" %% "play-json" % "2.10.0-RC5"
+        "com.typesafe.play" %% "play-json" % "2.10.0-RC5",
+        "org.json" % "json" % "20240303"
       )
 
       javafxDeps ++ otherDeps
