@@ -5,7 +5,7 @@ import java.sql.{Connection, DriverManager, PreparedStatement, ResultSet}
 import scala.collection.mutable.ListBuffer
 
 object DatabaseManager {
-  private val url = "jdbc:sqlite:inventory.db"
+  private val url = "jdbc:sqlite:OOP.db"
   private var connection: Connection = _
 
   // Connect and initialize schema
