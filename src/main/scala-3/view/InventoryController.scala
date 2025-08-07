@@ -25,7 +25,6 @@ class InventoryController {
   private val ingredientList: ObservableList[Ingredient] = FXCollections.observableArrayList()
 
   @FXML def initialize(): Unit = {
-    // Set up table columns
     idColumn.setCellValueFactory(new PropertyValueFactory[Ingredient, Int]("id"))
     nameColumn.setCellValueFactory(new PropertyValueFactory[Ingredient, String]("name"))
     quantityColumn.setCellValueFactory(new PropertyValueFactory[Ingredient, Double]("quantity"))
@@ -35,6 +34,16 @@ class InventoryController {
     ingredientTable.setItems(ingredientList)
 
     loadIngredientsFromDB()
+
+    ingredientTable.getSelectionModel.selectedItemProperty().addListener { (_, _, selected) =>
+      if (selected != null) {
+        nameField.setText(selected.getName)
+        quantityField.setText(selected.getQuantity.toString)
+        unitField.setText(selected.getUnit)
+        expiryField.setText(selected.getExpiryDate)
+      }
+    }
+
   }
 
   private def loadIngredientsFromDB(): Unit = {
@@ -74,10 +83,8 @@ class InventoryController {
       pstmt.executeUpdate()
       pstmt.close()
 
-      // Reload table
       loadIngredientsFromDB()
 
-      // Clear form
       nameField.clear()
       quantityField.clear()
       unitField.clear()
@@ -97,6 +104,37 @@ class InventoryController {
       pstmt.close()
 
       ingredientList.remove(selected)
+    }
+  }
+
+  @FXML def handleEditIngredient(): Unit = {
+    val selected = ingredientTable.getSelectionModel.getSelectedItem
+    if (selected != null) {
+      try {
+        val newName = nameField.getText
+        val newQuantity = quantityField.getText.toDouble
+        val newUnit = unitField.getText
+        val newExpiry = expiryField.getText
+
+        val updateQuery = "UPDATE ingredients SET name = ?, quantity = ?, unit = ?, expiry_date = ? WHERE id = ?"
+        val pstmt = DatabaseManager.getConnection.prepareStatement(updateQuery)
+        pstmt.setString(1, newName)
+        pstmt.setDouble(2, newQuantity)
+        pstmt.setString(3, newUnit)
+        pstmt.setString(4, newExpiry)
+        pstmt.setInt(5, selected.getId)
+        pstmt.executeUpdate()
+        pstmt.close()
+
+        loadIngredientsFromDB()
+
+        nameField.clear()
+        quantityField.clear()
+        unitField.clear()
+        expiryField.clear()
+      } catch {
+        case e: Exception => e.printStackTrace()
+      }
     }
   }
 
