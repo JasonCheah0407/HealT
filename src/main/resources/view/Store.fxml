@@ -6,20 +6,30 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="view.StoreController"
-            prefHeight="400.0" prefWidth="600.0">
+<BorderPane>
+    <top>
+        <HBox>
+            <TextField fx:id="searchField"/>
+            <Button text="Search" onAction="#onSearchClicked"/>
+            <Pane fx:id="spacer" HBox.hgrow="ALWAYS"/>
+            <Button text="Home" onAction="#onHomeClicked"/>
+        </HBox>
+    </top>
 
-    <TableView fx:id="storeTable">
-        <columns>
-            <TableColumn fx:id="nameColumn" text="Name"/>
-            <TableColumn fx:id="priceColumn" text="Price"/>
-            <TableColumn fx:id="stockColumn" text="Stock"/>
-            <TableColumn fx:id="descriptionColumn" text="Description"/>
-        </columns>
-    </TableView>
-    <Button text="Home" onAction="#goHome"/>
+    <center>
+        <SplitPane>
+            <!-- Left: Products -->
+            <ScrollPane>
+                <VBox fx:id="productListVBox"/>
+            </ScrollPane>
 
-
-</AnchorPane>
+            <!-- Right: Cart -->
+            <VBox>
+                <Label text="Cart"/>
+                <ListView fx:id="cartListView"/>
+                <Label fx:id="totalLabel" text="Total: $0.00"/>
+                <Button text="Checkout" onAction="#onCheckoutClicked"/>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
