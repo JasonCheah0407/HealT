@@ -11,6 +11,7 @@ object MainApp extends JFXApp3 {
     stage = new JFXApp3.PrimaryStage {
       title = "Care4Nutrition"
       scene = new Scene(root)
+      
     }
   }
 }

@@ -49,7 +49,7 @@ class InventoryController {
   private def loadIngredientsFromDB(): Unit = {
     ingredientList.clear()
     val query = "SELECT * FROM ingredients"
-    val stmt = DatabaseManager.getConnection.createStatement()
+    val stmt = DatabaseManager.getConnection().createStatement()
     val rs = stmt.executeQuery(query)
 
     while (rs.next()) {
@@ -75,7 +75,7 @@ class InventoryController {
       val expiry = expiryField.getText
 
       val insertQuery = "INSERT INTO ingredients (name, quantity, unit, expiry_date) VALUES (?, ?, ?, ?)"
-      val pstmt = DatabaseManager.getConnection.prepareStatement(insertQuery)
+      val pstmt = DatabaseManager.getConnection().prepareStatement(insertQuery)
       pstmt.setString(1, name)
       pstmt.setDouble(2, quantity)
       pstmt.setString(3, unit)
@@ -98,7 +98,7 @@ class InventoryController {
     val selected = ingredientTable.getSelectionModel.getSelectedItem
     if (selected != null) {
       val deleteQuery = "DELETE FROM ingredients WHERE id = ?"
-      val pstmt = DatabaseManager.getConnection.prepareStatement(deleteQuery)
+      val pstmt = DatabaseManager.getConnection().prepareStatement(deleteQuery)
       pstmt.setInt(1, selected.getId)
       pstmt.executeUpdate()
       pstmt.close()
@@ -117,7 +117,7 @@ class InventoryController {
         val newExpiry = expiryField.getText
 
         val updateQuery = "UPDATE ingredients SET name = ?, quantity = ?, unit = ?, expiry_date = ? WHERE id = ?"
-        val pstmt = DatabaseManager.getConnection.prepareStatement(updateQuery)
+        val pstmt = DatabaseManager.getConnection().prepareStatement(updateQuery)
         pstmt.setString(1, newName)
         pstmt.setDouble(2, newQuantity)
         pstmt.setString(3, newUnit)

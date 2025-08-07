@@ -1,18 +1,18 @@
 package view
 
+import javafx.scene.control.{Button, Label, TextField}
+import javafx.scene.input.MouseEvent
 import javafx.fxml.FXML
-import javafx.scene.control.{Label, TextField}
 import javafx.stage.Stage
-import java.net.http.{HttpClient, HttpRequest, HttpResponse}
-import java.net.URI
-import java.nio.charset.StandardCharsets
+import javafx.scene.Parent
+import javafx.scene.Scene
 import javafx.fxml.FXMLLoader
+import ujson.Value
+import scala.util.{Try, Success, Failure}
+import requests._
+import util.DatabaseManager  // Ensure you have this class managing your SQLite connection
 
-import org.json.JSONObject
-
-import scala.util.Try
-
-class NutritionController {
+class NutritionController:
 
   @FXML private var searchField: TextField = _
   @FXML private var caloriesLabel: Label = _
@@ -20,62 +20,58 @@ class NutritionController {
   @FXML private var fatLabel: Label = _
   @FXML private var carbsLabel: Label = _
 
-  @FXML
-  def handleSearch(): Unit = {
-    val query = searchField.getText.trim
-    if (query.nonEmpty) {
-      fetchNutrition(query)
-    }
-  }
+  private val apiKey = "KRNpdKiXq0g87BBs8DtyWa2D4ORDn0a2AVHF20n1"
+  private val apiUrl = "https://api.api-ninjas.com/v1/nutrition?query="
 
-  def fetchNutrition(food: String): Unit = {
-    val apiKey = "3FBEo8KlszbrPOuEAg8JwVxFHNhaHDPp3Q6Jwagn"
-    val encodedFood = java.net.URLEncoder.encode(food, StandardCharsets.UTF_8)
-    val url = s"https://api.api-ninjas.com/v1/nutrition?query=$encodedFood"
+  @FXML def handleSearch(): Unit =
+    val query = searchField.getText.trim.toLowerCase
+    
 
-    val client = HttpClient.newHttpClient()
-    val request = HttpRequest.newBuilder()
-      .uri(URI.create(url))
-      .header("X-Api-Key", apiKey)
-      .GET()
-      .build()
+    if query.nonEmpty then
+      DatabaseManager.getNutritionByName(query) match
+        case Some(data) =>
+          displayNutrition(data)
 
-    val response = client.send(request, HttpResponse.BodyHandlers.ofString())
-    val responseBody = response.body()
+        case None =>
+          fetchFromApiAndStore(query)
 
-    println(s"API response: $responseBody") // DEBUG output
+  private def fetchFromApiAndStore(query: String): Unit =
+    Try {
+      requests.get(
+        url = apiUrl + query,
+        headers = Map("X-Api-Key" -> apiKey)
+      )
+    } match
+      case Success(response) if response.statusCode == 200 =>
+        val json = ujson.read(response.text())
+        if json.arr.nonEmpty then
+          val item = json.arr(0)
+          val name = item("name").str
+          val calories = item("calories").num
+          val protein = item("protein_g").num
+          val fat = item("fat_total_g").num
+          val carbs = item("carbohydrates_total_g").num
 
-    if (responseBody.trim.startsWith("[")) {
-      val jsonArray = new org.json.JSONArray(responseBody)
+          DatabaseManager.insertNutrition(name, calories, protein, fat, carbs)
+          displayNutrition((calories, protein, fat, carbs))
+        else
+          caloriesLabel.setText("No results found.")
+      case Failure(e) =>
+        caloriesLabel.setText(s"Error: ${e.getMessage}")
+      case _ =>
+        caloriesLabel.setText("Invalid response from API.")
 
-      if (jsonArray.length() > 0) {
-        val jsonObj = jsonArray.getJSONObject(0)
-        caloriesLabel.setText(s"Calories: ${jsonObj.getDouble("calories")} kcal")
-        proteinLabel.setText(s"Protein: ${jsonObj.getDouble("protein_g")} g")
-        fatLabel.setText(s"Fat: ${jsonObj.getDouble("fat_total_g")} g")
-        carbsLabel.setText(s"Carbohydrates: ${jsonObj.getDouble("carbohydrates_total_g")} g")
-      } else {
-        caloriesLabel.setText("No data found.")
-        proteinLabel.setText("")
-        fatLabel.setText("")
-        carbsLabel.setText("")
-      }
-    } else {
-      // Likely an error JSON object
-      caloriesLabel.setText("Error: Invalid API response")
-      proteinLabel.setText("")
-      fatLabel.setText("")
-      carbsLabel.setText("")
-    }
-  }
+  private def displayNutrition(data: (Double, Double, Double, Double)): Unit =
+    val (calories, protein, fat, carbs) = data
+    caloriesLabel.setText(s"Calories: $calories kcal")
+    proteinLabel.setText(s"Protein: $protein g")
+    fatLabel.setText(s"Fat: $fat g")
+    carbsLabel.setText(s"Carbohydrates: $carbs g")
 
-
-  @FXML
-  def goHome(): Unit = {
+  @FXML def goHome(): Unit =
     val stage = searchField.getScene.getWindow.asInstanceOf[Stage]
     val loader = new FXMLLoader(getClass.getResource("/view/HomePage.fxml"))
-    val root = loader.load[javafx.scene.Parent]()
-    stage.setScene(new javafx.scene.Scene(root))
+    val root = loader.load[Parent]()
+    stage.setScene(new Scene(root))
     stage.setTitle("Home Page")
-  }
-}
+

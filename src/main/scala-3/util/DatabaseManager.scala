@@ -6,9 +6,9 @@ import scala.collection.mutable.ListBuffer
 
 object DatabaseManager {
   private val url = "jdbc:sqlite:inventory.db"
-
   private var connection: Connection = _
 
+  // Connect and initialize schema
   def connect(): Unit = {
     if (connection == null || connection.isClosed) {
       connection = DriverManager.getConnection(url)
@@ -16,15 +16,18 @@ object DatabaseManager {
     }
   }
 
-  def getConnection: Connection = {
-    connect()
+  // Use the existing connection (connect() must be called first!)
+  def getConnection(): Connection = {
+    if (connection == null || connection.isClosed) {
+      connect()
+    }
     connection
   }
 
   private def initializeSchema(): Unit = {
     val stmt = connection.createStatement()
 
-    // Create ingredients table if not exists
+    // Create ingredients table
     stmt.executeUpdate(
       """CREATE TABLE IF NOT EXISTS ingredients (
         | id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -35,7 +38,7 @@ object DatabaseManager {
         |)""".stripMargin
     )
 
-    // Create nutrition table if not exists (if you use it elsewhere)
+    // Create nutrition table
     stmt.executeUpdate(
       """CREATE TABLE IF NOT EXISTS nutrition (
         | ingredient_name TEXT PRIMARY KEY,
@@ -73,7 +76,7 @@ object DatabaseManager {
 
   def getNutritionByIngredient(name: String): Option[NutritionInfo] = {
     val query = "SELECT calories, protein, fat, carbs FROM nutrition WHERE ingredient_name = ?"
-    val statement: PreparedStatement = getConnection.prepareStatement(query)
+    val statement: PreparedStatement = getConnection().prepareStatement(query)
     statement.setString(1, name)
     val resultSet = statement.executeQuery()
 
@@ -100,5 +103,37 @@ object DatabaseManager {
       StoreItem(4, "Broccoli", 1.5, 40, "Green and healthy broccoli"),
       StoreItem(5, "Eggs", 2.5, 30, "Farm fresh eggs, dozen pack")
     )
+  }
+
+  def getNutritionByName(name: String): Option[(Double, Double, Double, Double)] = {
+    val stmt = getConnection().prepareStatement("SELECT calories, protein, fat, carbs FROM nutrition WHERE LOWER(ingredient_name) = ?")
+    stmt.setString(1, name.toLowerCase)
+    val rs = stmt.executeQuery()
+    val result =
+      if (rs.next()) {
+        Some((
+          rs.getDouble("calories"),
+          rs.getDouble("protein"),
+          rs.getDouble("fat"),
+          rs.getDouble("carbs")
+        ))
+      } else None
+
+    rs.close()
+    stmt.close()
+    result
+  }
+
+  def insertNutrition(name: String, calories: Double, protein: Double, fat: Double, carbs: Double): Unit = {
+    val stmt = getConnection().prepareStatement(
+      "INSERT OR REPLACE INTO nutrition (ingredient_name, calories, protein, fat, carbs) VALUES (?, ?, ?, ?, ?)"
+    )
+    stmt.setString(1, name)
+    stmt.setDouble(2, calories)
+    stmt.setDouble(3, protein)
+    stmt.setDouble(4, fat)
+    stmt.setDouble(5, carbs)
+    stmt.executeUpdate()
+    stmt.close()
   }
 }
