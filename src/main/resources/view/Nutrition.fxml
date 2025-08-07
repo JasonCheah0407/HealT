@@ -8,18 +8,43 @@
 
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TableColumn?>
-<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="view.NutritionController">
-    <children>
-        <TextField fx:id="searchField" layoutX="30" layoutY="30" promptText="Enter food name..." />
-        <Button fx:id="searchButton" layoutX="250" layoutY="30" text="Search" onAction="#handleSearch" />
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.ListView?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="view.NutritionController">
 
-        <TableView fx:id="nutritionTable" layoutX="30" layoutY="80" prefWidth="600" prefHeight="300">
-            <columns>
-                <TableColumn fx:id="nameCol" text="Nutrient" prefWidth="200"/>
-                <TableColumn fx:id="valueCol" text="Value" prefWidth="100"/>
-                <TableColumn fx:id="unitCol" text="Unit" prefWidth="100"/>
-            </columns>
-        </TableView>
-    </children>
-</AnchorPane>
+    <!-- Top Search Bar -->
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" padding="10">
+            <TextField fx:id="searchField" promptText="Enter food name..." HBox.hgrow="ALWAYS"/>
+            <Button text="Search" onAction="#onSearchClicked"/>
+        </HBox>
+    </top>
+
+    <!-- Main Split View -->
+    <center>
+        <SplitPane dividerPositions="0.35">
+            <!-- Left: Search Results -->
+            <VBox spacing="5" padding="10">
+                <Label text="Search Results" />
+                <ListView fx:id="foodListView" prefWidth="200" prefHeight="400"/>
+            </VBox>
+
+            <!-- Right: Nutrition Info -->
+            <VBox spacing="5" padding="10">
+                <Label text="Nutrient Details"/>
+                <TableView fx:id="nutrientTable" prefWidth="400" prefHeight="400">
+                    <columns>
+                        <TableColumn fx:id="nutrientNameColumn" text="Nutrient"/>
+                        <TableColumn fx:id="nutrientValueColumn" text="Value"/>
+                        <TableColumn fx:id="nutrientUnitColumn" text="Unit"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
+
 
