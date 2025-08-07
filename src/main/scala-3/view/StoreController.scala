@@ -1,37 +1,91 @@
 package view
 
-import javafx.collections.FXCollections
-import javafx.fxml.{FXML, FXMLLoader}
-import javafx.scene.control.{TableView, TableColumn}
-import javafx.scene.control.cell.PropertyValueFactory
-import javafx.scene.Scene
+import javafx.fxml.FXML
+import javafx.fxml.FXMLLoader
+import javafx.scene.control.*
+import javafx.scene.layout.*
 import javafx.stage.Stage
+import javafx.scene.Scene
+import javafx.geometry.Insets
 import model.StoreItem
 import util.DatabaseManager
 
 class StoreController {
 
-  @FXML private var storeTable: TableView[StoreItem] = _
-  @FXML private var nameColumn: TableColumn[StoreItem, String] = _
-  @FXML private var priceColumn: TableColumn[StoreItem, Double] = _
-  @FXML private var stockColumn: TableColumn[StoreItem, Int] = _
-  @FXML private var descriptionColumn: TableColumn[StoreItem, String] = _
+  @FXML private var searchField: TextField = _
+  @FXML private var productListVBox: VBox = _
+  @FXML private var cartListView: ListView[String] = _
+  @FXML private var totalLabel: Label = _
 
-  @FXML def initialize(): Unit = {
-    val items = FXCollections.observableArrayList(DatabaseManager.getAllStoreItems(): _*)
+  private var cartItems: List[StoreItem] = List()
+  private var allItems: List[StoreItem] = List()
 
-    nameColumn.setCellValueFactory(new PropertyValueFactory[StoreItem, String]("name"))
-    priceColumn.setCellValueFactory(new PropertyValueFactory[StoreItem, Double]("price"))
-    stockColumn.setCellValueFactory(new PropertyValueFactory[StoreItem, Int]("stock"))
-    descriptionColumn.setCellValueFactory(new PropertyValueFactory[StoreItem, String]("description"))
-
-    storeTable.setItems(items)
+  @FXML
+  def initialize(): Unit = {
+    allItems = DatabaseManager.getAllStoreItems()
+    showItems(allItems)
   }
 
-  @FXML def goHome(): Unit = {
-    val stage = storeTable.getScene.getWindow.asInstanceOf[Stage]
+  @FXML
+  def onSearchClicked(): Unit = {
+    val query = searchField.getText.trim.toLowerCase
+    val filtered = allItems.filter(item => item.name.toLowerCase.contains(query))
+    showItems(filtered)
+  }
+
+  private def showItems(items: List[StoreItem]): Unit = {
+    productListVBox.getChildren.clear()
+
+    for (item <- items) {
+      val nameLabel = new Label(item.name)
+      val priceLabel = new Label(f"RM ${item.price}%.2f")
+      val addButton = new Button("Add to Cart")
+
+      addButton.setOnAction(_ => addToCart(item))
+
+      val itemBox = new VBox(5, nameLabel, priceLabel, addButton)
+      itemBox.setPadding(new Insets(10))
+      itemBox.setStyle("-fx-border-color: #ccc; -fx-background-color: #f9f9f9;")
+
+      productListVBox.getChildren.add(itemBox)
+    }
+  }
+
+  private def addToCart(item: StoreItem): Unit = {
+    cartItems :+= item
+    cartListView.getItems.add(s"${item.name} - RM ${item.price}%.2f")
+    updateTotal()
+  }
+
+  private def updateTotal(): Unit = {
+    val total = cartItems.map(_.price).sum
+    totalLabel.setText(f"Total: RM ${total}%.2f")
+  }
+
+  @FXML
+  def onCheckoutClicked(): Unit = {
+    if (cartItems.nonEmpty) {
+      cartItems = List()
+      cartListView.getItems.clear()
+      updateTotal()
+      showConfirmation("Thank you for your purchase!")
+    } else {
+      showConfirmation("Your cart is empty.")
+    }
+  }
+
+  private def showConfirmation(message: String): Unit = {
+    val alert = new Alert(Alert.AlertType.INFORMATION)
+    alert.setTitle("Checkout")
+    alert.setHeaderText(null)
+    alert.setContentText(message)
+    alert.showAndWait()
+  }
+
+  @FXML
+  def onHomeClicked(): Unit = {
+    val stage = searchField.getScene.getWindow.asInstanceOf[Stage]
     val root = FXMLLoader.load(getClass.getResource("/view/HomePage.fxml"))
     stage.setScene(new Scene(root))
   }
 }
-

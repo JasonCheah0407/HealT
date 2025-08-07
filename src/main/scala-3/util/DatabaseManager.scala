@@ -94,17 +94,7 @@ object DatabaseManager {
     statement.close()
     result
   }
-
-  def getAllStoreItems(): Seq[StoreItem] = {
-    Seq(
-      StoreItem(1, "Apple", 1.2, 50, "Fresh red apples"),
-      StoreItem(2, "Banana", 0.8, 100, "Ripe yellow bananas"),
-      StoreItem(3, "Carrot", 0.5, 80, "Organic carrots"),
-      StoreItem(4, "Broccoli", 1.5, 40, "Green and healthy broccoli"),
-      StoreItem(5, "Eggs", 2.5, 30, "Farm fresh eggs, dozen pack")
-    )
-  }
-
+  
   def getNutritionByName(name: String): Option[(Double, Double, Double, Double)] = {
     val stmt = getConnection().prepareStatement("SELECT calories, protein, fat, carbs FROM nutrition WHERE LOWER(ingredient_name) = ?")
     stmt.setString(1, name.toLowerCase)
@@ -136,4 +126,18 @@ object DatabaseManager {
     stmt.executeUpdate()
     stmt.close()
   }
+
+  def getAllStoreItems(): List[StoreItem] = {
+    // Replace with your SQLite DB logic
+    List(
+      StoreItem(1, "Bread", 2.50),
+      StoreItem(2, "Milk", 3.00),
+      StoreItem(3, "Eggs", 4.20),
+      StoreItem(4, "Cheese", 5.60),
+      StoreItem(5, "Apples", 3.80)
+    )
+  }
 }
+
+
+
