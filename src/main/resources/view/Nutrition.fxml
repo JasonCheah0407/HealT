@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="OOP3.view.NutritionController">
+<BorderPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="OOP3.view.NutritionController">
 
     <!-- Top Search Bar -->
     <top>
@@ -43,11 +43,11 @@
             <!-- Right: Nutrition Info -->
             <VBox spacing="5">
                 <Label text="Nutrient Details" />
-                <TableView fx:id="nutrientTable" prefHeight="400" prefWidth="500" VBox.vgrow="ALWAYS">
+                <TableView fx:id="nutrientTable" prefHeight="400" prefWidth="500.0" VBox.vgrow="ALWAYS">
                     <columns>
-                        <TableColumn fx:id="nutrientNameColumn" prefWidth="116.0" text="Nutrient" />
-                        <TableColumn fx:id="nutrientValueColumn" prefWidth="101.0" text="Value" />
-                        <TableColumn fx:id="nutrientUnitColumn" prefWidth="82.0" text="Unit" />
+                        <TableColumn fx:id="nutrientNameColumn" prefWidth="169.0" text="Nutrient" />
+                        <TableColumn fx:id="nutrientValueColumn" prefWidth="149.0" text="Value" />
+                        <TableColumn fx:id="nutrientUnitColumn" prefWidth="157.0" text="Unit" />
                     </columns>
                 </TableView>
             <padding>
