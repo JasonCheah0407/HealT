@@ -1,16 +1,15 @@
-package view
+package OOP3.view
 
+import OOP3.model.{FoodItemDisplay, NutrientDisplay}
+import OOP3.util.DatabaseManager
 import javafx.application.Platform
-import javafx.fxml.{FXML, FXMLLoader}
-import javafx.scene.control.{Button, Label, ListCell, ListView, SplitPane, TableColumn, TableView, TextField}
-import javafx.scene.control.cell.PropertyValueFactory
 import javafx.collections.{FXCollections, ObservableList}
+import javafx.fxml.{FXML, FXMLLoader}
 import javafx.scene.Scene
+import javafx.scene.control.cell.PropertyValueFactory
+import javafx.scene.control.*
 import javafx.stage.Stage
-import model.{FoodItemDisplay, NutrientDisplay}
-import util.DatabaseManager
-import javafx.collections.FXCollections
-import javafx.collections.ObservableList
+import OOP3.MainApp
 
 import java.sql.{Connection, DriverManager, ResultSet}
 import scala.collection.mutable.ListBuffer
@@ -118,14 +117,9 @@ class NutritionController {
     nutrientTable.setItems(observableNutrients)
   }
 
-
   @FXML
-  def onHomeClicked(): Unit = {
-    val stage = foodListView.getScene.getWindow.asInstanceOf[Stage]
-    val loader = new FXMLLoader(getClass.getResource("/view/HomePage.fxml"))
-    val root = loader.load[javafx.scene.Parent]()
-    stage.setScene(new Scene(root))
-    stage.setTitle("Home Page")
+  def handleHome(): Unit = {
+    MainApp.showHomePage()
   }
   
 }

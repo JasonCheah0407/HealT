@@ -1,6 +1,7 @@
-package util
+package OOP3.util
 
-import model.{Ingredient, NutritionInfo, StoreItem}
+import OOP3.model.{Ingredient, NutritionInfo, StoreItem}
+
 import java.sql.{Connection, DriverManager, PreparedStatement, ResultSet}
 import scala.collection.mutable.ListBuffer
 

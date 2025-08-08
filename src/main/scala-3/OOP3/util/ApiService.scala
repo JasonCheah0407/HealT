@@ -1,6 +1,6 @@
-package util
+package OOP3.util
 
-import model.NutritionInfo
+import OOP3.model.NutritionInfo
 
 object ApiService {
   def fetchNutrition(query: String): NutritionInfo = {

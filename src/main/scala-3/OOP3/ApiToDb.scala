@@ -1,6 +1,10 @@
-import ujson._
-import requests._
+package OOP3
+
+import requests.*
+import ujson.*
+
 import java.sql.{Connection, DriverManager, PreparedStatement, ResultSet, Statement}
+
 
 
 object ApiToDb {

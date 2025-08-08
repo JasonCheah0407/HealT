@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.InventoryController">
+<BorderPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="OOP3.view.InventoryController">
 
     <!-- TOP: Title -->
     <top>
@@ -19,13 +19,13 @@
 
     <!-- CENTER: Table of ingredients -->
     <center>
-        <TableView fx:id="ingredientTable">
+        <TableView fx:id="ingredientTable" VBox.vgrow="ALWAYS">
             <columns>
                 <TableColumn fx:id="idColumn" prefWidth="50" text="ID" />
-                <TableColumn fx:id="nameColumn" prefWidth="150" text="Name" />
-                <TableColumn fx:id="quantityColumn" prefWidth="100" text="Quantity" />
-                <TableColumn fx:id="unitColumn" prefWidth="166.0" text="Unit" />
-                <TableColumn fx:id="expiryColumn" prefWidth="159.0" text="Expiry Date" />
+                <TableColumn fx:id="nameColumn" prefWidth="280.0" text="Name" />
+                <TableColumn fx:id="quantityColumn" prefWidth="195.0" text="Quantity" />
+                <TableColumn fx:id="unitColumn" prefWidth="188.0" text="Unit" />
+                <TableColumn fx:id="expiryColumn" prefWidth="266.0" text="Expiry Date" />
             </columns>
         </TableView>
     </center>
@@ -39,11 +39,11 @@
                 <TextField fx:id="unitField" promptText="Unit (e.g., g, ml)" />
                 <TextField fx:id="expiryField" promptText="Expiry Date (YYYY-MM-DD)" />
             </HBox>
-            <HBox spacing="10">
+            <HBox prefWidth="847.0" spacing="10">
                 <Button onAction="#handleAddIngredient" text="Add Ingredient" />
                 <Button onAction="#handleEditIngredient" text="Edit Selected" />
                 <Button onAction="#handleDeleteIngredient" text="Delete Selected" />
-                <Button onAction="#goHome" text="Back to Home" />
+                <Button onAction="#handleHome" text="Back to Home" />
             </HBox>
         </VBox>
     </bottom>

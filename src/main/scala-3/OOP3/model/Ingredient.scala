@@ -1,6 +1,6 @@
-package model
+package OOP3.model
 
-import javafx.beans.property._
+import javafx.beans.property.*
 
 class Ingredient(_id: Int, _name: String, _quantity: Double, _unit: String, _expiryDate: String) {
 

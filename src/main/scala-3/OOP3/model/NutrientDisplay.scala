@@ -1,4 +1,4 @@
-package model
+package OOP3.model
 
 class NutrientDisplay(val name: String, val value: Double, val unit: String) {
   def getName: String = name

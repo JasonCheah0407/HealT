@@ -6,13 +6,13 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.StoreController">
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="OOP3.view.StoreController">
     <top>
         <HBox>
             <TextField fx:id="searchField"/>
             <Button text="Search" onAction="#onSearchClicked"/>
             <Pane fx:id="spacer" HBox.hgrow="ALWAYS"/>
-            <Button text="Home" onAction="#onHomeClicked"/>
+            <Button text="Home" onAction="#handleHome"/>
         </HBox>
     </top>
 

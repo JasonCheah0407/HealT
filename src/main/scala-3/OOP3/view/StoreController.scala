@@ -1,14 +1,16 @@
-package view
+package OOP3.view
 
-import javafx.fxml.FXML
-import javafx.fxml.FXMLLoader
+import OOP3.model.StoreItem
+import OOP3.util.DatabaseManager
+import javafx.fxml.{FXML, FXMLLoader}
+import javafx.geometry.Insets
+import javafx.scene.Scene
 import javafx.scene.control.*
 import javafx.scene.layout.*
 import javafx.stage.Stage
-import javafx.scene.Scene
-import javafx.geometry.Insets
-import model.StoreItem
-import util.DatabaseManager
+import OOP3.MainApp
+
+import OOP3.util.DatabaseManager
 
 class StoreController {
 
@@ -83,9 +85,7 @@ class StoreController {
   }
 
   @FXML
-  def onHomeClicked(): Unit = {
-    val stage = searchField.getScene.getWindow.asInstanceOf[Stage]
-    val root = FXMLLoader.load(getClass.getResource("/view/HomePage.fxml"))
-    stage.setScene(new Scene(root))
+  def handleHome(): Unit = {
+    MainApp.showHomePage()
   }
 }

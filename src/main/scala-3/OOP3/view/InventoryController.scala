@@ -1,12 +1,14 @@
-package view
+package OOP3.view
 
+import OOP3.model.Ingredient
+import OOP3.util.DatabaseManager
 import javafx.collections.{FXCollections, ObservableList}
 import javafx.fxml.FXML
-import javafx.scene.control._
+import javafx.scene.control.*
 import javafx.scene.control.cell.PropertyValueFactory
 import javafx.stage.Stage
-import model.Ingredient
-import util.DatabaseManager
+import OOP3.MainApp
+
 
 class InventoryController {
 
@@ -139,11 +141,8 @@ class InventoryController {
     }
   }
 
-  @FXML def goHome(): Unit = {
-    val stage = ingredientTable.getScene.getWindow.asInstanceOf[Stage]
-    val loader = new javafx.fxml.FXMLLoader(getClass.getResource("/view/HomePage.fxml"))
-    val root = loader.load[javafx.scene.Parent]()
-    stage.setScene(new javafx.scene.Scene(root))
-    stage.setTitle("Home Page")
+  @FXML
+  def handleHome(): Unit = {
+    MainApp.showHomePage()
   }
 }
