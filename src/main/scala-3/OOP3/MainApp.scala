@@ -30,6 +30,8 @@ object MainApp extends JFXApp3 {
 
 
     mainScene.stylesheets.add(getClass.getResource("/css/HomePage.css").toExternalForm)
+    mainScene.stylesheets.add(getClass.getResource("/css/table-style.css").toExternalForm)
+
 
     showHomePage() // Start on home page
   }

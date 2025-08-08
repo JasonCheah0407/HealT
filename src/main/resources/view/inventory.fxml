@@ -25,11 +25,7 @@
 
     <!-- CENTER: Table of ingredients -->
     <center>
-        <TableView fx:id="ingredientTable" VBox.vgrow="ALWAYS"
-                   style="-fx-background-color: rgba(255, 255, 255, 0.5);
-                  -fx-control-inner-background: rgba(255, 255, 255, 0.5);
-                  -fx-table-cell-border-color: rgba(255, 255, 255, 0.5);
-                  -fx-table-header-border-color: rgba(255, 255, 255, 0.5);">
+        <TableView fx:id="ingredientTable" VBox.vgrow="ALWAYS">
             <columns>
                 <TableColumn fx:id="idColumn" prefWidth="50" text="ID" />
                 <TableColumn fx:id="nameColumn" prefWidth="280.0" text="Name" />
@@ -50,10 +46,18 @@
                 <TextField fx:id="expiryField" promptText="Expiry Date (YYYY-MM-DD)" />
             </HBox>
             <HBox prefWidth="847.0" spacing="10">
-                <Button onAction="#handleAddIngredient" text="Add Ingredient" />
-                <Button onAction="#handleEditIngredient" text="Edit Selected" />
-                <Button onAction="#handleDeleteIngredient" text="Delete Selected" />
-                <Button onAction="#handleHome" text="Back to Home" />
+                <Button onAction="#handleAddIngredient" text="Add Ingredient"
+                        style="-fx-background-color: #D9FAD1; -fx-background-radius: 15; -fx-text-fill: black; -fx-cursor: hand"
+                />
+                <Button onAction="#handleEditIngredient" text="Edit Selected"
+                        style="-fx-background-color: #D9FAD1; -fx-background-radius: 15; -fx-text-fill: black; -fx-cursor: hand"
+                />
+                <Button onAction="#handleDeleteIngredient" text="Delete Selected"
+                        style="-fx-background-color: #D9FAD1; -fx-background-radius: 15; -fx-text-fill: black; -fx-cursor: hand"
+                />
+                <Button onAction="#handleHome" text="Back to Home"
+                        style="-fx-background-color: #D9FAD1; -fx-background-radius: 15; -fx-text-fill: black; -fx-cursor: hand"
+                />
             </HBox>
         </VBox>
     </bottom>

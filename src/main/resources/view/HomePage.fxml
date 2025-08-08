@@ -33,7 +33,7 @@
             <!-- Buttons -->
             <Button fx:id="nutritionBtn"
                     text="Nutrition Tracker"
-                    style="-fx-background-color: #EEFAD1; -fx-background-radius: 15; -fx-text-fill: brown ; -fx-cursor: hand "
+                    style="-fx-background-color: #EEFAD1; -fx-background-radius: 15; -fx-text-fill: black ; -fx-cursor: hand "
                     onAction="#handleOpenNutrition"
                     styleClass="floating-button"/>
 
