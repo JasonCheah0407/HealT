@@ -10,7 +10,13 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="OOP3.view.InventoryController">
+<BorderPane prefHeight="700.0" prefWidth="1000.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="OOP3.view.InventoryController"
+            style="-fx-background-image: url('/image/nature_bg.png');
+                   -fx-background-repeat: no-repeat;
+                   -fx-background-size: cover;">
 
     <!-- TOP: Title -->
     <top>
@@ -19,7 +25,11 @@
 
     <!-- CENTER: Table of ingredients -->
     <center>
-        <TableView fx:id="ingredientTable" VBox.vgrow="ALWAYS">
+        <TableView fx:id="ingredientTable" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: rgba(255, 255, 255, 0.5);
+                  -fx-control-inner-background: rgba(255, 255, 255, 0.5);
+                  -fx-table-cell-border-color: rgba(255, 255, 255, 0.5);
+                  -fx-table-header-border-color: rgba(255, 255, 255, 0.5);">
             <columns>
                 <TableColumn fx:id="idColumn" prefWidth="50" text="ID" />
                 <TableColumn fx:id="nameColumn" prefWidth="280.0" text="Name" />

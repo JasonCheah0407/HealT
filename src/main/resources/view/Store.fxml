@@ -10,37 +10,36 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="OOP3.view.StoreController"
-            style="-fx-background-color: #f4f4f4;">
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.ListView?>
 
-    <!-- Top Bar -->
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="OOP3.view.StoreController">
     <top>
-        <HBox spacing="15" padding="10" style="-fx-background-color: #ffffff; -fx-border-color: #ccc;">
-            <Label text="🛒 Store" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
-            <HBox spacing="10" alignment="CENTER_RIGHT">
-                <Button text="Home" onAction="#handleHome" />
-                <Button text="About" onAction="#handleAbout" />
-            </HBox>
+        <HBox>
+            <TextField fx:id="searchField"/>
+            <Button text="Search" onAction="#onSearchClicked"/>
+            <Pane fx:id="spacer" HBox.hgrow="ALWAYS"/>
+            <Button text="Home" onAction="#onHomeClicked"/>
         </HBox>
     </top>
 
-    <!-- Main Scrollable Store Items -->
     <center>
-        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
-            <GridPane fx:id="storeGrid" hgap="20" vgap="20" padding="20">
-                <!-- Items will be added dynamically in controller -->
-                <!-- Example of one item -->
-                <!--
-                <VBox alignment="CENTER" spacing="10" style="-fx-background-color: white; -fx-padding: 10; -fx-border-radius: 10; -fx-background-radius: 10;">
-                    <ImageView fitWidth="100" fitHeight="100" preserveRatio="true" />
-                    <Label text="Item Name" style="-fx-font-weight: bold;"/>
-                    <Label text="$0.00" />
-                    <Button text="Add to Cart" />
-                </VBox>
-                -->
-            </GridPane>
-        </ScrollPane>
-    </center>
+        <SplitPane>
+            <!-- Left: Products -->
+            <ScrollPane>
+                <VBox fx:id="productListVBox"/>
+            </ScrollPane>
 
+            <!-- Right: Cart -->
+            <VBox>
+                <Label text="Cart"/>
+                <ListView fx:id="cartListView"/>
+                <Label fx:id="totalLabel" text="Total: $0.00"/>
+                <Button text="Checkout" onAction="#onCheckoutClicked"/>
+            </VBox>
+        </SplitPane>
+    </center>
 </BorderPane>

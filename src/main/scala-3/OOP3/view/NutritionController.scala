@@ -10,12 +10,16 @@ import javafx.scene.control.cell.PropertyValueFactory
 import javafx.scene.control.*
 import javafx.stage.Stage
 import OOP3.MainApp
+import javafx.scene.media.AudioClip
 
 import java.sql.{Connection, DriverManager, ResultSet}
 import scala.collection.mutable.ListBuffer
 
 
 class NutritionController {
+
+  val clickSound: AudioClip = new AudioClip(getClass.getResource("/audio/click.mp3").toString)
+
   @FXML private var searchField: TextField = _
   @FXML private var foodListView: ListView[FoodItemDisplay] = _
   @FXML private var descriptionColumn: TableColumn[FoodItemDisplay, String] = _
@@ -65,6 +69,7 @@ class NutritionController {
 
   @FXML
   def onSearchClicked(): Unit = {
+    clickSound.play()
     val keyword = searchField.getText.trim.toLowerCase
     if (keyword.nonEmpty) {
       val stmt = conn.prepareStatement(
@@ -119,6 +124,7 @@ class NutritionController {
 
   @FXML
   def handleHome(): Unit = {
+    clickSound.play()
     MainApp.showHomePage()
   }
   

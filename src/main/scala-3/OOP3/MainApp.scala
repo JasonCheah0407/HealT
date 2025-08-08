@@ -4,7 +4,9 @@ import javafx.fxml.FXMLLoader
 import scalafx.application.JFXApp3
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.scene.Scene
-import scalafx.Includes._
+import scalafx.Includes.*
+import scalafx.scene
+import scalafx.scene.image.Image
 
 
 object MainApp extends JFXApp3 {
@@ -16,13 +18,18 @@ object MainApp extends JFXApp3 {
     val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
     rootPane = Some(rootLayout)
 
+    val mainScene = new Scene(rootLayout)
     stage = new PrimaryStage() {
-      title = "OOP3 App"
+      title = "Heal-T"
       width = 1000
       height = 700
-      resizable = true // ✅ safe here, stage is already created
-      scene = new Scene(rootLayout)
+      resizable = true
+      scene = mainScene
+      icons += new Image(getClass.getResourceAsStream("/image/app_icon.jpg"))
     }
+
+
+    mainScene.stylesheets.add(getClass.getResource("/css/HomePage.css").toExternalForm)
 
     showHomePage() // Start on home page
   }
@@ -47,7 +54,7 @@ object MainApp extends JFXApp3 {
     val loader = new FXMLLoader(getClass.getResource(resourcePath))
     val page = loader.load[javafx.scene.Parent]() // works with VBox, BorderPane, AnchorPane, etc.
     rootPane.foreach(_.setCenter(page))
-    
+
   }
 
 }

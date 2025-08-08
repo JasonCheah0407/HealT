@@ -5,13 +5,16 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.VBox?>
 
 
 <?import javafx.scene.layout.BorderPane?>
 <BorderPane xmlns="http://javafx.com/javafx/23.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="OOP3.view.HomePageController"
-            style="-fx-background-color: linear-gradient(to bottom, #f9f9f9, #e6e6e6);"
+            style="-fx-background-image: url('/image/nature_bg.png');
+                   -fx-background-repeat: no-repeat;
+                   -fx-background-size: cover;"
             prefWidth="800" prefHeight="600">
 
     <!-- Center VBox -->
@@ -22,24 +25,30 @@
               BorderPane.alignment="CENTER">
 
             <!-- Title -->
-            <Label text="Welcome to HealT"
-                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #333;" />
+            <Label text="Welcome to Heal-T!"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #CFFCD1;
+              -fx-effect: dropshadow( one-pass-box , black , 40, 0.0 , 0 , 0 );" />
+
 
             <!-- Buttons -->
             <Button fx:id="nutritionBtn"
                     text="Nutrition Tracker"
-                    style="-fx-font-size: 16px;"
-                    onAction="#handleOpenNutrition" />
+                    style="-fx-background-color: #EEFAD1; -fx-background-radius: 15; -fx-text-fill: brown ; -fx-cursor: hand "
+                    onAction="#handleOpenNutrition"
+                    styleClass="floating-button"/>
 
             <Button fx:id="inventoryBtn"
                     text="Ingredient Tracker"
-                    style="-fx-font-size: 16px;"
-                    onAction="#handleOpenInventory" />
+                    style="-fx-background-color: #D9FAD1; -fx-background-radius: 15; -fx-text-fill: black; -fx-cursor: hand"
+                    onAction="#handleOpenInventory"
+                    styleClass="floating-button"/>
 
             <Button fx:id="storeBtn"
                     text="Online Food Store"
-                    style="-fx-font-size: 16px;"
-                    onAction="#handleOpenStore" />
+                    style="-fx-background-color: #D1FADD; -fx-background-radius: 15; -fx-text-fill: black; -fx-cursor: hand"
+                    onAction="#handleOpenStore"
+                    styleClass="floating-button"/>
+
 
         </VBox>
     </center>

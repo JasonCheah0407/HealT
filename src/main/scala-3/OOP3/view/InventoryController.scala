@@ -8,9 +8,12 @@ import javafx.scene.control.*
 import javafx.scene.control.cell.PropertyValueFactory
 import javafx.stage.Stage
 import OOP3.MainApp
+import javafx.scene.media.AudioClip
 
 
 class InventoryController {
+
+  val clickSound: AudioClip = new AudioClip(getClass.getResource("/audio/click.mp3").toString)
 
   @FXML private var ingredientTable: TableView[Ingredient] = _
   @FXML private var idColumn: TableColumn[Ingredient, Int] = _
@@ -71,6 +74,7 @@ class InventoryController {
   }
 
   @FXML def handleAddIngredient(): Unit = {
+    clickSound.play()
     try {
       val name = nameField.getText
       val quantity = quantityField.getText.toDouble
@@ -98,6 +102,7 @@ class InventoryController {
   }
 
   @FXML def handleDeleteIngredient(): Unit = {
+    clickSound.play()
     val selected = ingredientTable.getSelectionModel.getSelectedItem
     if (selected != null) {
       val deleteQuery = "DELETE FROM ingredients WHERE id = ?"
@@ -111,6 +116,7 @@ class InventoryController {
   }
 
   @FXML def handleEditIngredient(): Unit = {
+    clickSound.play()
     val selected = ingredientTable.getSelectionModel.getSelectedItem
     if (selected != null) {
       try {
@@ -143,6 +149,7 @@ class InventoryController {
 
   @FXML
   def handleHome(): Unit = {
+    clickSound.play()
     MainApp.showHomePage()
   }
 }
