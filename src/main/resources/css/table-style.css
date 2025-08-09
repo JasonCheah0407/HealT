@@ -28,7 +28,7 @@
 }
 
 .table-column-header {
-    -fx-background-color: linear-gradient(to bottom, #1CD434, #1CD434);
+    -fx-background-color: #1CD434;
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-font-size: 15px;
