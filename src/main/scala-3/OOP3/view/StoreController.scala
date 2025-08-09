@@ -88,7 +88,7 @@ class StoreController {
 
   private def updateTotal(): Unit = {
     val total = cartItems.map(_.price).sum
-    totalLabel.setText(f"Total: $$${total}%.2f")
+    totalLabel.setText(f"Total: RM${total}%.2f")
   }
 
   @FXML

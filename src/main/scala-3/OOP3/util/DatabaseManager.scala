@@ -132,12 +132,36 @@ object DatabaseManager {
 
   def getAllStoreItems(): Seq[StoreItem] = {
     Seq(
-      StoreItem("Apple",  1.50, "image/app_icon.jpg"),
-      StoreItem("Banana",  1.20, "image/app_icon.jpg"),
-      StoreItem("Orange",  1.80, "image/app_icon.jpg"),
-      StoreItem("Milk",  3.50, "image/app_icon.jpg"),
-      StoreItem("Bread",  2.50, "image/app_icon.jpg"),
-      StoreItem("Eggs",  4.00, "image/app_icon.jpg")
+      StoreItem("Apple (1 kg)", 26.00, "image/apple.jpg"),
+      StoreItem("Banana (1 dozen)", 24.50, "image/banana.jpg"),
+      StoreItem("Orange (1 kg)", 25.00, "image/orange.jpg"),
+      StoreItem("Milk (1 liter)", 23.80, "image/milk.jpg"),
+      StoreItem("Bread (500g loaf)", 12.80, "image/bread.jpg"),
+      StoreItem("Eggs (12 pcs)", 15.50, "image/eggs.jpg"),
+      StoreItem("Cheese (200g)", 37.20, "image/cheese.jpg"),
+      StoreItem("Butter (250g)", 36.00, "image/butter.jpg"),
+      StoreItem("Chicken Breast (1 kg)", 22.50, "image/chicken_breast.jpg"),
+      StoreItem("Rice (5 kg)", 15.00, "image/rice.jpg"),
+      StoreItem("Orange Juice (1 liter)", 24.00, "image/orange_juice.jpg"),
+      StoreItem("Yogurt (150g)", 10.50, "image/yogurt.jpg"),
+      StoreItem("Tomatoes (1 kg)", 23.50, "image/tomatoes.jpg"),
+      StoreItem("Potatoes (2 kg)", 24.00, "image/potatoes.jpg"),
+      StoreItem("Carrots (1 kg)", 23.20, "image/carrots.jpg"),
+      StoreItem("Onions (1 kg)", 12.80, "image/onions.jpg"),
+      StoreItem("Garlic (100g)", 10.80, "image/garlic.jpg"),
+      StoreItem("Lettuce (1 head)", 12.00, "image/lettuce.jpg"),
+      StoreItem("Cucumber (1 kg)", 13.00, "image/cucumber.jpg"),
+      StoreItem("Bell Peppers (1 kg)", 16.00, "image/bell_peppers.jpg"),
+      StoreItem("Salmon Fillet (500g)", 58.00, "image/salmon.jpg"),
+      StoreItem("Pasta (500g)", 23.50, "image/pasta.jpg"),
+      StoreItem("Tomato Sauce (500ml)", 12.50, "image/tomato_sauce.jpg"),
+      StoreItem("Olive Oil (1 liter)", 45.00, "image/olive_oil.jpg"),
+      StoreItem("Coffee (250g)", 12.00, "image/coffee.jpg"),
+      StoreItem("Tea Bags (50 pcs)", 7.00, "image/tea.jpg"),
+      StoreItem("Sugar (1 kg)", 13.20, "image/sugar.jpg"),
+      StoreItem("Salt (500g)", 12.50, "image/salt.jpg"),
+      StoreItem("Flour (1 kg)", 13.80, "image/flour.jpg"),
+      StoreItem("Chocolate (100g)", 14.00, "image/chocolate.jpg")
     )
   }
 
