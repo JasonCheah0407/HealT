@@ -1,0 +1,249 @@
+/* ===== General Buttons ===== */
+.btn-primary {
+    -fx-background-color: #4CAF50; /* fresh green */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 15;
+    -fx-cursor: hand;
+    -fx-padding: 8 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,128,0,0.4), 4, 0, 0, 2);
+    -fx-font-size: 14px;
+}
+.btn-primary:hover {
+    -fx-background-color: #45a049;
+}
+
+.btn-secondary {
+    -fx-background-color: #a9a9a9; /* medium gray */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 15;
+    -fx-cursor: hand;
+    -fx-padding: 8 16;
+    -fx-font-size: 14px;
+}
+.btn-secondary:hover {
+    -fx-background-color: #888888;
+}
+
+.btn-danger {
+    -fx-background-color: #d9534f; /* bootstrap red */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 15;
+    -fx-cursor: hand;
+    -fx-padding: 8 16;
+    -fx-font-size: 14px;
+}
+.btn-danger:hover {
+    -fx-background-color: #c9302c;
+}
+
+/* ===== Top Bar Styling ===== */
+.top-bar {
+    -fx-padding: 10;
+    -fx-background-color: linear-gradient(to right, #e0f2f1, #a5d6a7);
+    -fx-alignment: center-left;
+}
+
+/* Search Field */
+.search-field {
+    -fx-font-size: 14px;
+    -fx-background-radius: 15;
+    -fx-padding: 6 12;
+    -fx-border-color: #4CAF50;
+    -fx-border-radius: 15;
+}
+
+/* ===== Split Pane ===== */
+.main-splitpane {
+    -fx-background-color: transparent;
+}
+
+/* ===== Product TilePane ===== */
+.product-tilepane {
+    -fx-background-color: transparent;
+    -fx-padding: 10;
+}
+
+/* ===== Cart VBox ===== */
+.cart-box {
+    -fx-background-color: #f5fdf5;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 128, 0, 0.15), 10, 0, 0, 4);
+}
+
+/* Section title */
+.section-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e7d32;
+    -fx-padding: 0 0 10 0;
+}
+
+/* Cart ListView */
+.cart-listview {
+    -fx-border-color: #4CAF50;
+}
+
+/* Total Label */
+.total-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e7d32;
+}
+
+/* Checkout button */
+.checkout-btn {
+    -fx-background-color: #388e3c;
+}
+
+.checkout-btn:hover {
+    -fx-background-color: #2e7d32;
+}
+
+/* ===== Store Item Card ===== */
+.store-item-card {
+    -fx-background-color: #f9f9f9;
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-border-color: #cfcfcf;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 1);
+    -fx-pref-width: 200px;
+    -fx-pref-height: 280px;
+    -fx-alignment: center;
+}
+
+
+.store-item-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,128,0,0.4), 15, 0, 0, 6);
+}
+
+.item-card-content {
+    -fx-alignment: center;
+}
+
+.product-image {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 2);
+    -fx-background-radius: 15;
+    -fx-padding: 4;
+    -fx-alignment: center;
+}
+
+.product-name {
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-text-fill: #2e7d32;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+    -fx-wrap-text: true;
+    -fx-max-width: 180px;
+    -fx-label-padding: 0 0 0 0;
+}
+
+.product-price {
+    -fx-font-size: 14px;
+    -fx-text-fill: #4caf50;
+    -fx-font-weight: bold;
+}
+
+/* Add to Cart Button */
+.add-to-cart-btn {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 6 12;
+}
+
+.add-to-cart-btn:hover {
+    -fx-background-color: #45a049;
+}
+
+.btn-primary {
+    -fx-background-color: linear-gradient(to bottom, #4CAF50, #388E3C);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 20;
+    -fx-cursor: hand;
+    -fx-padding: 8 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0, 0, 2);
+    -fx-border-color: transparent;
+    -fx-border-radius: 20;
+    -fx-min-width: 120px;
+    -fx-alignment: center;
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to bottom, #45A049, #2E7D32);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 6, 0, 0, 3);
+}
+
+.btn-primary:pressed {
+    -fx-background-color: linear-gradient(to bottom, #2E7D32, #1B5E20);
+    -fx-effect: none;
+}
+
+/* Common styles for primary buttons */
+.btn-primary {
+    -fx-background-color: linear-gradient(to bottom, #4CAF50, #388E3C);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 20;
+    -fx-cursor: hand;
+    -fx-padding: 8 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0, 0, 2);
+    -fx-border-color: transparent;
+    -fx-border-radius: 20;
+    -fx-alignment: center;
+    -fx-min-width: 120px;
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to bottom, #45A049, #2E7D32);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 6, 0, 0, 3);
+}
+
+.btn-primary:pressed {
+    -fx-background-color: linear-gradient(to bottom, #2E7D32, #1B5E20);
+    -fx-effect: none;
+}
+
+/* Specific style for Add to Cart button */
+.add-to-cart-btn {
+    -fx-min-width: 140px;
+}
+
+/* Specific style for Checkout button */
+.checkout-btn {
+    -fx-min-width: 160px;
+    -fx-background-color: linear-gradient(to bottom, #2196F3, #1565C0);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-background-radius: 25;
+    -fx-padding: 10 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 3);
+}
+
+.checkout-btn:hover {
+    -fx-background-color: linear-gradient(to bottom, #1976D2, #0D47A1);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 7, 0, 0, 4);
+}
+
+.checkout-btn:pressed {
+    -fx-background-color: linear-gradient(to bottom, #0D47A1, #082C54);
+    -fx-effect: none;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: #C8E6C9; /* soft green border */
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 6, 0, 0, 2);
+}

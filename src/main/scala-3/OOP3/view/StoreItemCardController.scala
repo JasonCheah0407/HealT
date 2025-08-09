@@ -1,11 +1,14 @@
 package OOP3.view
 
 import javafx.fxml.FXML
-import javafx.scene.control.{Label, Button}
+import javafx.scene.control.{Button, Label}
 import javafx.scene.image.{Image, ImageView}
 import OOP3.model.StoreItem
+import javafx.scene.media.AudioClip
 
 class StoreItemCardController {
+
+  val clickSound: AudioClip = new AudioClip(getClass.getResource("/audio/click.mp3").toString)
 
   @FXML private var productImage: ImageView = _
   @FXML private var productName: Label = _
@@ -32,6 +35,7 @@ class StoreItemCardController {
 
   @FXML
   private def handleAddToCart(): Unit = {
+    clickSound.play()
     if (parentController != null) {
       parentController.addItemToCart(storeItem)
     }

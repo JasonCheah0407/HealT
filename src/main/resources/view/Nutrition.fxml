@@ -20,9 +20,9 @@
         <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 15; -fx-background-color: rgba(200,255,200,0.7); -fx-background-radius: 8;">
             <TextField fx:id="searchField" promptText="Enter food name..." HBox.hgrow="ALWAYS"
                        style="-fx-background-radius: 6; -fx-padding: 6; -fx-border-radius: 6; -fx-border-color: #a3d9a5;"/>
-            <Button onAction="#onSearchClicked" text="Search" style="-fx-background-color: #6fcf97; -fx-text-fill: white; -fx-background-radius: 6;"/>
+            <Button onAction="#onSearchClicked" text="Search" style="-fx-background-color: #6fcf97; -fx-text-fill: black; -fx-background-radius: 6;"/>
             <Pane HBox.hgrow="ALWAYS" />
-            <Button onAction="#handleHome" text="Home" style="-fx-background-color: #56b882; -fx-text-fill: white; -fx-background-radius: 6;"/>
+            <Button onAction="#handleHome" text="Home" style="-fx-background-color: #56b882; -fx-text-fill: black; -fx-background-radius: 6;"/>
         </HBox>
     </top>
 

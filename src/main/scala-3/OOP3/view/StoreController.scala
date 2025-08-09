@@ -53,6 +53,7 @@ class StoreController {
 
   @FXML
   def onSearchClicked(event: ActionEvent): Unit = {
+    clickSound.play()
     val query = Option(searchField.getText).getOrElse("").trim.toLowerCase
     val filtered = DatabaseManager.getAllStoreItems()
       .filter(_.name.toLowerCase.contains(query))
@@ -67,6 +68,7 @@ class StoreController {
 
   @FXML
   def onCheckoutClicked(): Unit = {
+    clickSound.play()
     if (cartItems.nonEmpty) {
       val alert = new Alert(AlertType.INFORMATION)
       alert.setTitle("Checkout")
@@ -93,6 +95,7 @@ class StoreController {
 
   @FXML
   def onRemoveSelectedClicked(): Unit = {
+    clickSound.play()
     val selectedIndex = cartListView.getSelectionModel.getSelectedIndex
     if (selectedIndex >= 0 && selectedIndex < cartItems.size) {
       cartItems.remove(selectedIndex)
@@ -109,6 +112,7 @@ class StoreController {
 
   @FXML
   def onClearCartClicked(): Unit = {
+    clickSound.play()
     if (cartItems.nonEmpty) {
       cartItems.clear()
       cartListView.getItems.clear()
@@ -124,6 +128,7 @@ class StoreController {
 
   @FXML
   def onClearSearchClicked(): Unit = {
+    clickSound.play()
     searchField.clear()
     loadProducts(DatabaseManager.getAllStoreItems())
   }
