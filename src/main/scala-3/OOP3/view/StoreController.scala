@@ -1,60 +1,59 @@
 package OOP3.view
 
-import javafx.fxml.FXML
-import javafx.scene.control._
+import OOP3.MainApp
+import javafx.fxml.{FXML, FXMLLoader}
+import javafx.scene.control.*
 import javafx.scene.layout.TilePane
 import javafx.scene.control.Alert.AlertType
 import OOP3.util.DatabaseManager
 import OOP3.model.StoreItem
-import javafx.scene.control.ListView
-import javafx.scene.Node
-import javafx.scene.text.Text
-import javafx.scene.layout.VBox
 import javafx.event.ActionEvent
+import javafx.scene.Node
+import javafx.scene.media.AudioClip
 
 import scala.collection.mutable.ListBuffer
 
 class StoreController {
+
+  val clickSound: AudioClip = new AudioClip(getClass.getResource("/audio/click.mp3").toString)
+
 
   @FXML private var searchField: TextField = _
   @FXML private var productTilePane: TilePane = _
   @FXML private var cartListView: ListView[String] = _
   @FXML private var totalLabel: Label = _
 
-  private val cartItems = ListBuffer[StoreItem]()
+  // Cart holds StoreItem objects
+  private val cartItems = ListBuffer.empty[StoreItem]
 
   @FXML
   def initialize(): Unit = {
-    loadProducts(DatabaseManager.getAllStoreItems())
+    val all = DatabaseManager.getAllStoreItems()
+    loadProducts(all)
   }
 
-  private def loadProducts(products: List[StoreItem]): Unit = {
+  private def loadProducts(items: Seq[StoreItem]): Unit = {
     productTilePane.getChildren.clear()
-    for (item <- products) {
-      val productBox = new VBox(5)
-      productBox.getChildren.addAll(
-        new Label(item.name),
-        new Label(f"$$${item.price}%.2f"),
-        createAddToCartButton(item)
-      )
-      productTilePane.getChildren.add(productBox)
+
+    for (item <- items) {
+      val loader = new FXMLLoader(getClass.getResource("/view/StoreItemCard.fxml"))
+      val cardNode = loader.load().asInstanceOf[Node]
+      val controller = loader.getController[StoreItemCardController]
+      controller.setData(item)
+      controller.setParentController(this)       // Pass parent controller here
+      productTilePane.getChildren.add(cardNode)
     }
   }
 
-  private def createAddToCartButton(item: StoreItem): Button = {
-    val button = new Button("Add to Cart")
-    button.setOnAction(_ => {
-      cartItems += item
-      cartListView.getItems.setAll(cartItems.map(_.name).toSeq: _*)
-      updateTotal()
-    })
-    button
+  def addItemToCart(item: StoreItem): Unit = {
+    cartItems += item
+    cartListView.getItems.add(item.name + f" - RM${item.price}%.2f")
+    updateTotal()
   }
 
-
   @FXML
-  def onSearchClicked(): Unit = {
-    val query = searchField.getText.toLowerCase
+  def onSearchClicked(event: ActionEvent): Unit = {
+    val query = Option(searchField.getText).getOrElse("").trim.toLowerCase
     val filtered = DatabaseManager.getAllStoreItems()
       .filter(_.name.toLowerCase.contains(query))
     loadProducts(filtered)
@@ -62,9 +61,8 @@ class StoreController {
 
   @FXML
   def handleHome(): Unit = {
-    // Reload all products
-    loadProducts(DatabaseManager.getAllStoreItems())
-    searchField.clear()
+    clickSound.play()
+    MainApp.showHomePage()
   }
 
   @FXML
@@ -92,4 +90,42 @@ class StoreController {
     val total = cartItems.map(_.price).sum
     totalLabel.setText(f"Total: $$${total}%.2f")
   }
+
+  @FXML
+  def onRemoveSelectedClicked(): Unit = {
+    val selectedIndex = cartListView.getSelectionModel.getSelectedIndex
+    if (selectedIndex >= 0 && selectedIndex < cartItems.size) {
+      cartItems.remove(selectedIndex)
+      cartListView.getItems.remove(selectedIndex)
+      updateTotal()
+    } else {
+      val alert = new Alert(AlertType.WARNING)
+      alert.setTitle("Remove Item")
+      alert.setHeaderText(null)
+      alert.setContentText("Please select an item to remove.")
+      alert.showAndWait()
+    }
+  }
+
+  @FXML
+  def onClearCartClicked(): Unit = {
+    if (cartItems.nonEmpty) {
+      cartItems.clear()
+      cartListView.getItems.clear()
+      updateTotal()
+    } else {
+      val alert = new Alert(AlertType.INFORMATION)
+      alert.setTitle("Clear Cart")
+      alert.setHeaderText(null)
+      alert.setContentText("Your cart is already empty.")
+      alert.showAndWait()
+    }
+  }
+
+  @FXML
+  def onClearSearchClicked(): Unit = {
+    searchField.clear()
+    loadProducts(DatabaseManager.getAllStoreItems())
+  }
+
 }

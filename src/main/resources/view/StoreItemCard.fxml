@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="OOP3.view.StoreItemCardController"
+            prefWidth="200" prefHeight="250">
+    <VBox alignment="CENTER" spacing="10">
+        <ImageView fx:id="productImage" fitHeight="150" fitWidth="150"/>
+        <Label fx:id="productName" style="-fx-font-weight: bold;"/>
+        <Label fx:id="productPrice"/>
+        <Button fx:id="addToCartButton" text="Add to Cart" onAction="#handleAddToCart"/>
+    </VBox>
+</AnchorPane>

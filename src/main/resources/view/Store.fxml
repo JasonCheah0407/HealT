@@ -19,11 +19,12 @@
         <HBox spacing="10">
             <TextField fx:id="searchField" promptText="Search for products..." />
             <Button onAction="#onSearchClicked" text="Search" />
+            <Button onAction="#onClearSearchClicked" text="Clear" />
             <Pane fx:id="spacer" HBox.hgrow="ALWAYS" />
             <Button onAction="#handleHome" text="Home" />
-         <padding>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-         </padding>
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
         </HBox>
     </top>
 
@@ -38,14 +39,19 @@
             </ScrollPane>
 
             <!-- Right: Cart -->
+            <!-- Right: Cart -->
             <VBox spacing="10">
                 <Label text="Cart" />
                 <ListView fx:id="cartListView" prefHeight="400" />
+                <HBox spacing="10">
+                    <Button text="Remove Selected" onAction="#onRemoveSelectedClicked" />
+                    <Button text="Clear Cart" onAction="#onClearCartClicked" />
+                </HBox>
                 <Label fx:id="totalLabel" text="Total: $0.00" />
                 <Button onAction="#onCheckoutClicked" text="Checkout" />
-            <padding>
-               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-            </padding>
+                <padding>
+                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                </padding>
             </VBox>
         </SplitPane>
     </center>
