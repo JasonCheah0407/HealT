@@ -25,7 +25,8 @@ lazy val root = (project in file("."))
         "mysql" % "mysql-connector-java" % "8.0.33",  // MySQL connector
         "com.typesafe.play" %% "play-json" % "2.10.0-RC5",
         "org.json" % "json" % "20240303",
-        "org.xerial" % "sqlite-jdbc" % "3.45.2.0"
+        "org.xerial" % "sqlite-jdbc" % "3.45.2.0",
+        "org.slf4j" % "slf4j-simple" % "2.0.9"
       )
 
       javafxDeps ++ otherDeps

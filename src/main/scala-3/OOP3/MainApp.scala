@@ -23,7 +23,7 @@ object MainApp extends JFXApp3 {
       title = "Heal-T"
       width = 1000
       height = 700
-      resizable = true
+      resizable = false
       scene = mainScene
       icons += new Image(getClass.getResourceAsStream("/image/app_icon.jpg"))
     }
@@ -31,6 +31,7 @@ object MainApp extends JFXApp3 {
 
     mainScene.stylesheets.add(getClass.getResource("/css/HomePage.css").toExternalForm)
     mainScene.stylesheets.add(getClass.getResource("/css/table-style.css").toExternalForm)
+    mainScene.stylesheets.add(getClass.getResource("/css/form-field.css").toExternalForm)
 
 
     showHomePage() // Start on home page

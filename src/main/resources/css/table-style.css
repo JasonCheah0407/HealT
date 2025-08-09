@@ -1,29 +1,30 @@
 .table-view {
-    -fx-background-color: transparent;
+    -fx-background-color: transparent; /* table background */
     -fx-background-radius: 12;
+    -fx-control-inner-background: transparent; /* removes default white inner bg */
+    -fx-control-inner-background-alt: transparent; /* removes alternate bg */
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 0, 4);
+    -fx-focus-color: #1CD434;              /* bright green */
+    -fx-faint-focus-color: rgba(28, 212, 52, 0.2); /* faint green glow */
+
 }
 
 .table-row-cell:odd {
-    -fx-background-color: #F7FFF5;
+    -fx-background-color: rgba(210, 255, 210, 0.85); /* pastel green with 85% opacity */
 }
 
 .table-row-cell:even {
-    -fx-background-color: white;
-}
-
-.table-row-cell:selected:focused {
-    -fx-background-color: #B9FF80;
-    -fx-text-fill: black;
-}
-
-.table-row-cell:selected {
-    -fx-background-color: #B9FF80;
-    -fx-text-fill: black;
+    -fx-background-color: rgba(240, 255, 240, 0.85); /* very light green tint with 85% opacity */
 }
 
 .table-row-cell:hover {
-    -fx-background-color: #DFFFCC;
+    -fx-background-color: rgba(200, 255, 180, 0.9); /* more saturated on hover */
+}
+
+.table-row-cell:selected,
+.table-row-cell:selected:focused {
+    -fx-background-color: rgba(170, 255, 140, 0.9); /* greener selection */
+    -fx-text-fill: black;
 }
 
 .table-column-header {
@@ -38,5 +39,5 @@
     -fx-font-size: 14px;
     -fx-font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     -fx-text-fill: black;
+    -fx-background-color: transparent; /* let row bg show through */
 }
-

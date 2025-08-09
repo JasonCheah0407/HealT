@@ -12,7 +12,7 @@ object ApiToDb {
 
 
   def main(args: Array[String]): Unit = {
-    val query = "turkey"
+    val query = "ball"
     val topResults = 20
 
     val conn = DriverManager.getConnection("jdbc:sqlite:OOP.db")

@@ -20,7 +20,9 @@
 
     <!-- TOP: Title -->
     <top>
-        <Label style="-fx-font-size: 24px;" text="Ingredient Inventory Tracker" BorderPane.alignment="CENTER" />
+        <Label text="Ingredient Inventory Tracker" BorderPane.alignment="CENTER"
+        style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #CFFCD1;
+        -fx-effect: dropshadow( one-pass-box , black , 40, 0.0 , 0 , 0 );" />
     </top>
 
     <!-- CENTER: Table of ingredients -->
@@ -40,10 +42,10 @@
     <bottom>
         <VBox spacing="10">
             <HBox spacing="10">
-                <TextField fx:id="nameField" promptText="Ingredient Name" />
-                <TextField fx:id="quantityField" promptText="Quantity" />
-                <TextField fx:id="unitField" promptText="Unit (e.g., g, ml)" />
-                <TextField fx:id="expiryField" promptText="Expiry Date (YYYY-MM-DD)" />
+                <TextField fx:id="nameField" styleClass="form-field" promptText="Ingredient Name" />
+                <TextField fx:id="quantityField" styleClass="form-field" promptText="Quantity" />
+                <TextField fx:id="unitField" styleClass="form-field" promptText="Unit (e.g., g, ml)" />
+                <TextField fx:id="expiryField" styleClass="form-field" promptText="Expiry Date (YYYY-MM-DD)" />
             </HBox>
             <HBox prefWidth="847.0" spacing="10">
                 <Button onAction="#handleAddIngredient" text="Add Ingredient"

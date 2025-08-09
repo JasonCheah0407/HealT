@@ -13,47 +13,44 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="OOP3.view.NutritionController">
+<BorderPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="OOP3.view.NutritionController" style="-fx-background-color: linear-gradient(to bottom, #e9f7ec, #d0f0d6);">
 
     <!-- Top Search Bar -->
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="10">
-            <TextField fx:id="searchField" promptText="Enter food name..." HBox.hgrow="ALWAYS" />
-            <Button onAction="#onSearchClicked" text="Search" />
-            <Pane HBox.hgrow="ALWAYS" /> <!-- Spacer -->
-            <Button onAction="#handleHome" text="Home" />
-         <padding>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-         </padding>
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 15; -fx-background-color: rgba(200,255,200,0.7); -fx-background-radius: 8;">
+            <TextField fx:id="searchField" promptText="Enter food name..." HBox.hgrow="ALWAYS"
+                       style="-fx-background-radius: 6; -fx-padding: 6; -fx-border-radius: 6; -fx-border-color: #a3d9a5;"/>
+            <Button onAction="#onSearchClicked" text="Search" style="-fx-background-color: #6fcf97; -fx-text-fill: white; -fx-background-radius: 6;"/>
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button onAction="#handleHome" text="Home" style="-fx-background-color: #56b882; -fx-text-fill: white; -fx-background-radius: 6;"/>
         </HBox>
     </top>
 
     <!-- Main Split View -->
     <center>
-        <SplitPane fx:id="splitPane" dividerPositions="0.5">
+        <SplitPane fx:id="splitPane" dividerPositions="0.5" style="-fx-background-color: transparent;">
+
             <!-- Left: Search Results -->
-            <VBox spacing="5">
-                <Label text="Search Results" />
-                <ListView fx:id="foodListView" prefHeight="400" prefWidth="100" VBox.vgrow="ALWAYS" />
-            <padding>
-               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-            </padding>
+            <VBox spacing="8" style="-fx-padding: 15;">
+                <Label text="Search Results" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2f5d3a;"/>
+                <ListView fx:id="foodListView" prefHeight="400" prefWidth="100" VBox.vgrow="ALWAYS"
+                          style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #b0dcb4; -fx-background-color: rgba(255,255,255,0.85);"/>
             </VBox>
 
             <!-- Right: Nutrition Info -->
-            <VBox spacing="5">
-                <Label text="Nutrient Details" />
-                <TableView fx:id="nutrientTable" prefHeight="400" prefWidth="500.0" VBox.vgrow="ALWAYS">
+            <VBox spacing="8" style="-fx-padding: 15;">
+                <Label text="Nutrient Details" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2f5d3a;"/>
+                <TableView fx:id="nutrientTable" prefHeight="400" prefWidth="500.0" VBox.vgrow="ALWAYS"
+                           style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #b0dcb4; -fx-background-color: rgba(255,255,255,0.85);">
                     <columns>
                         <TableColumn fx:id="nutrientNameColumn" prefWidth="169.0" text="Nutrient" />
                         <TableColumn fx:id="nutrientValueColumn" prefWidth="149.0" text="Value" />
                         <TableColumn fx:id="nutrientUnitColumn" prefWidth="157.0" text="Unit" />
                     </columns>
                 </TableView>
-            <padding>
-               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-            </padding>
             </VBox>
+
         </SplitPane>
     </center>
 </BorderPane>
+
