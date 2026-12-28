@@ -8,7 +8,8 @@ import java.sql.{Connection, DriverManager, PreparedStatement, ResultSet, Statem
 
 
 object ApiToDb {
-  val apiKey = "KRNpdKiXq0g87BBs8DtyWa2D4ORDn0a2AVHF20n1"
+val apiKey: String = sys.env.getOrElse("FDC_API_KEY",
+  sys.error("Set the FDC_API_KEY environment variable. Free key: https://fdc.nal.usda.gov/api-key-signup"))
 
 
   def main(args: Array[String]): Unit = {
